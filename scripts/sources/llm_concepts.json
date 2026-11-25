@@ -130,6 +130,9 @@
     "おっさん": [
       "おじさんのイラスト"
     ],
+    "おっちゃん": [
+      "おじさん"
+    ],
     "おっぱい": [
       "授乳をしているお母さん",
       "授乳室",
@@ -1578,6 +1581,9 @@
       "お風呂を嫌がるネコ",
       "こたつに入る猫"
     ],
+    "ネズミ捕り": [
+      "ネズミ捕り"
+    ],
     "ネックレス": [
       "真珠のネックレス",
       "黒真珠のネックレス"
@@ -1857,7 +1863,6 @@
     ],
     "メッセージ": [
       "父の日のメッセージ",
-      "出産祝いのメッセージ",
       "伝言ゲーム"
     ],
     "メディア": [
@@ -2727,6 +2732,10 @@
       "産地偽装のイラスト",
       "粉飾決算のイラスト",
       "隠れ身の術のイラスト"
+    ],
+    "傀儡": [
+      "操り人形",
+      "人形浄瑠璃"
     ],
     "催す": [
       "サプライズパーティ",
@@ -8132,7 +8141,6 @@
       "お年寄り"
     ],
     "祝い": [
-      "出産祝いのメッセージ",
       "結婚祝いのテンプレート「ウェディングケーキ」"
     ],
     "神々": [
@@ -8654,6 +8662,9 @@
       "ボトル缶コーヒー",
       "ボトル缶ビール",
       "高級缶詰"
+    ],
+    "缶けり": [
+      "缶蹴り"
     ],
     "罠": [
       "ネズミ捕り",
@@ -10321,6 +10332,9 @@
       "金貨",
       "金色の龍"
     ],
+    "金閣寺": [
+      "金閣寺"
+    ],
     "金額": [
       "山積みの札束",
       "ドル袋"
@@ -10412,6 +10426,9 @@
       "鑑定士",
       "不動産鑑定士",
       "ひよこ鑑定士"
+    ],
+    "鑑識課": [
+      "警察の鑑識"
     ],
     "長男": [
       "妹と弟を可愛がるお兄さん",
@@ -11846,6 +11863,9 @@
       "必死に祈る人",
       "ぴえん"
     ],
+    "お騒がせ": [
+      "他人を怒らせて困っている人"
+    ],
     "かかわる": [
       "話し合い",
       "友達のイラスト「男",
@@ -12361,6 +12381,10 @@
       "ロッカーに荷物をしまう人",
       "いろいろな映画の「おしまい」"
     ],
+    "しまった": [
+      "高い壺を割ってしまった人",
+      "ホテルの備品を壊してしまった人"
+    ],
     "しみじみ": [
       "ふさぎ込む人"
     ],
@@ -12524,6 +12548,9 @@
       "ひらめいた人",
       "感心している人"
     ],
+    "そういう事か": [
+      "ひらめいた人"
+    ],
     "そういえば": [
       "ひらめいた人",
       "うっかりした人"
@@ -12647,6 +12674,9 @@
     "たたえる": [
       "いろいろな文字付きの表情",
       "女の子の表情のイラスト「目がハート」"
+    ],
+    "ただじゃおかない": [
+      "怒っている人"
     ],
     "たった一人": [
       "単身赴任",
@@ -12984,6 +13014,10 @@
       "空の棚",
       "空の商品棚",
       "空き箱"
+    ],
+    "どこの馬の骨": [
+      "不審者",
+      "パーカーのフードをかぶった怪しい人"
     ],
     "どこまでも": [
       "曲がりくねった道"
@@ -13776,6 +13810,9 @@
       "やんちゃ坊主のイラスト",
       "屋外で宴会をしているイラスト"
     ],
+    "やっちまう": [
+      "頭を抱えて悩んでいる人"
+    ],
     "やっつける": [
       "光線銃",
       "往復ビンタ",
@@ -13841,6 +13878,10 @@
     ],
     "やり遂げる": [
       "目標を達成した人のイラスト"
+    ],
+    "やり過ぎ": [
+      "勉強しすぎの子供",
+      "受験ノイローゼ"
     ],
     "やり過ごす": [
       "暇な人",
@@ -14038,6 +14079,9 @@
     "エリア": [
       "サービスエリア",
       "鳥獣保護区の看板"
+    ],
+    "オープニングスタッフ": [
+      "店員さんのイラスト"
     ],
     "オープン": [
       "ショッピングモール",
@@ -16524,6 +16568,10 @@
       "巨大ヒーロー",
       "くじけず立ち上がる人"
     ],
+    "勉強する": [
+      "日本語を勉強する外国人",
+      "英語を勉強する男の子"
+    ],
     "動き出す": [
       "歩き始めた赤ちゃん",
       "くじけず立ち上がる人"
@@ -16746,6 +16794,10 @@
       "守られた個人情報",
       "金庫",
       "現金輸送警備員"
+    ],
+    "参った": [
+      "困った顔",
+      "参った顔"
     ],
     "参考": [
       "モニタを見せて案内する店員"
@@ -17822,6 +17874,10 @@
       "夢を見ている人のイラスト",
       "アイドルに恋をする人のイラスト"
     ],
+    "夢中になる": [
+      "スマートフォンに熱中する人",
+      "パソコンに熱中する人"
+    ],
     "夢見る": [
       "夢を見ている人",
       "想像している人",
@@ -17976,6 +18032,11 @@
     "失格": [
       "落選",
       "負けた人"
+    ],
+    "失礼しました": [
+      "深くお辞儀をしている男性会社員",
+      "お辞儀をしている女性会社員",
+      "急いで謝る人"
     ],
     "失踪": [
       "行方不明の犬",
@@ -18228,6 +18289,9 @@
     "守": [
       "子供たちを見守る保育士",
       "抗体で身を守る人"
+    ],
+    "守り人": [
+      "警備員"
     ],
     "守護": [
       "守護霊",
@@ -19156,6 +19220,9 @@
     "彼等": [
       "集合している人たち",
       "集合写真"
+    ],
+    "待たせる": [
+      "公園のベンチに座っている女性"
     ],
     "待ち受ける": [
       "険しい道のり",
@@ -20206,6 +20273,9 @@
       "ネットオークションで落札できた人のイラスト",
       "お菓子のつかみ取りのイラスト"
     ],
+    "手のひら返し": [
+      "手のひらを返す人"
+    ],
     "手をかける": [
       "お年寄りの手を取る女性",
       "心臓マッサージをしている人"
@@ -20527,6 +20597,11 @@
       "荷物の受け渡し",
       "「ゴミは持ち帰りましょう」"
     ],
+    "持って帰る": [
+      "買った商品を手で持ち帰る人",
+      "お土産を持つ人",
+      "学期末に沢山の荷物を持ち帰る小学生"
+    ],
     "持って来る": [
       "トレイを運ぶ人",
       "荷物の受け渡し",
@@ -20572,6 +20647,10 @@
     "挑戦": [
       "壁を乗り越える人",
       "逆上がり"
+    ],
+    "振られる": [
+      "失恋のイラスト",
+      "失恋のイラスト「ふられた男性」"
     ],
     "振りかぶる": [
       "素振り",
@@ -20629,6 +20708,10 @@
       "虫を捕まえる子供",
       "逮捕",
       "犯人を取り押さえる警察官"
+    ],
+    "捜査一課": [
+      "刑事",
+      "若い刑事"
     ],
     "捧げる": [
       "祈る人",
@@ -21179,6 +21262,9 @@
     "昨晩": [
       "夜",
       "夜景"
+    ],
+    "昼休憩": [
+      "集まってお弁当を食べる人たち"
     ],
     "時間": [
       "時間に追われるハムスター",
@@ -22624,6 +22710,10 @@
       "実体顕微鏡を使う人",
       "老眼"
     ],
+    "煙草": [
+      "煙草を吸っている人",
+      "パイプ煙草"
+    ],
     "照れくさい": [
       "赤面している人",
       "内気な子供"
@@ -23599,6 +23689,9 @@
       "頷いている人",
       "感心している人"
     ],
+    "確りしろ": [
+      "同僚を励ます人"
+    ],
     "確保": [
       "シェイクアウト訓練",
       "ホームセキュリティ"
@@ -24396,6 +24489,9 @@
     "聞かす": [
       "伝言ゲーム",
       "小学校の授業"
+    ],
+    "聞かない": [
+      "反抗期の娘と父親"
     ],
     "聞きつける": [
       "聴導犬",
@@ -25912,6 +26008,9 @@
       "アドバイスをする人",
       "巨人の肩の上に乗る人"
     ],
+    "賢王": [
+      "玉座に座る王様"
+    ],
     "賢者": [
       "博士のイラスト",
       "フランシスベーコンの似顔絵イラスト",
@@ -26198,6 +26297,11 @@
       "斜に構える人のイラスト",
       "嫌味な人のイラスト",
       "影で笑う人のイラスト"
+    ],
+    "軽音": [
+      "高校生バンド",
+      "バンドミュージシャン",
+      "女性ボーカルのバンド"
     ],
     "載せる": [
       "荷物を積んだトラック",
@@ -26765,6 +26869,10 @@
       "遠くを見ている人",
       "線路"
     ],
+    "遠路はるばる": [
+      "旅人",
+      "バックパッカー"
+    ],
     "遥か": [
       "遠くを見ている人",
       "水平線",
@@ -27311,6 +27419,10 @@
       "介護をする学生",
       "赤ちゃんを抱っこする夫婦",
       "お爺さんを介護している女性"
+    ],
+    "面倒見る": [
+      "親の介護をする夫婦",
+      "介護をする学生"
     ],
     "面影": [
       "女性のイラスト「笑顔」"
@@ -27902,6 +28014,7 @@
     "あからさま": "抽象的な副詞のため直接的な視覚対象なし",
     "あくまでも": "抽象的な副詞のため非視覚的",
     "あげく": "抽象的な接続詞のため非視覚的",
+    "あげくに": "抽象的な接続詞のため非視覚的",
     "あしらう": "抽象的な動詞のため視覚的対象が存在しない",
     "あたかも": "抽象的な副詞のため非視覚的",
     "あたし": "代名詞のため直接的な視覚対象なし",
@@ -27911,6 +28024,7 @@
     "あとで": "時間的副詞のため非視覚的",
     "あのう": "非視覚的な間投詞のため非視覚的",
     "あのさ": "非視覚的な発話の導入句のため非視覚的",
+    "あのな": "非視覚的な間投詞のため描画不可",
     "あのね": "非視覚的な発話の導入句のため非視覚的",
     "あのよう": "指示代名詞のため非視覚的",
     "あの娘": "指示代名詞のため直接的な対象は非視覚的",
@@ -27961,6 +28075,7 @@
     "いっそう": "抽象的な副詞のため非視覚的",
     "いったい": "強調の副詞であり、直接的な対象物がないため非視覚的",
     "いったん": "抽象的な副詞のため非視覚的",
+    "いっちょ": "抽象的な副詞であり視覚的対象が存在しないため",
     "いっつも": "副詞のため非視覚的",
     "いつか": "抽象的な時間概念のため非視覚的",
     "いつから": "抽象的な疑問詞のため非視覚的",
@@ -28048,6 +28163,7 @@
     "ける": "動詞単体では非視覚的であり、具体的な対象が不明",
     "こういう": "指示詞のため直接的な視覚対象なし",
     "こうした": "指示代名詞のため非視覚的",
+    "こうして": "指示代名詞および接続詞のため非視覚的",
     "こうする": "抽象的な動詞のため非視覚的",
     "こうなると": "抽象的な接続詞のため非視覚的",
     "ここら": "指示詞のため直接的な視覚対象が存在しない",
@@ -28073,6 +28189,7 @@
     "このように": "指示代名詞のため非視覚的",
     "この上": "抽象的な接続詞・副詞のため非視覚的",
     "この世": "抽象的な概念のため直接的な視覚化は困難",
+    "この中": "指示代名詞のため非視覚的",
     "この人": "指示代名詞のため非視覚的",
     "この前": "抽象的な時間経過を示す副詞のため非視覚的",
     "この場合": "指示代名詞および抽象的な状況表現のため非視覚的",
@@ -28116,6 +28233,7 @@
     "さっきから": "時間経過を示す抽象的な副詞のため非視覚的",
     "さっさ": "副詞であり具体的な視覚対象が存在しないため",
     "さっそく": "副詞のため非視覚的",
+    "さてと": "抽象的な接続詞のため非視覚的",
     "さながら": "抽象的な副詞のため非視覚的",
     "さほど": "副詞のため非視覚的",
     "さも": "副詞のため非視覚的",
@@ -28169,6 +28287,8 @@
     "せいぜい": "抽象的な副詞のため非視覚的",
     "せえ": "非視覚的な指示詞または感嘆詞のため",
     "せめてもの": "抽象的な副詞・限定表現のため非視覚的",
+    "せや": "抽象的な相槌のため非視覚的",
+    "せやから": "接続詞のため非視覚的",
     "せん": "否定の助動詞であり、視覚的な実体を持たないため非視覚的",
     "ぜひ": "副詞のため非視覚的",
     "ぜんぜん": "副詞のため非視覚的",
@@ -28220,6 +28340,7 @@
     "その日": "指示代名詞および抽象的な時間概念のため非視覚的",
     "その時": "抽象的な指示代名詞のため非視覚的",
     "その為": "接続詞のため非視覚的",
+    "その結果": "抽象的な接続詞のため非視覚的",
     "その辺": "指示詞のため直接的な視覚対象が存在しない",
     "その辺り": "指示詞のため非視覚的",
     "その間": "時間的経過を示す抽象的な指示詞のため非視覚的",
@@ -28237,8 +28358,10 @@
     "それにしても": "接続詞のため非視覚的",
     "それはそれで": "抽象的な接続詞のため非視覚的",
     "それまで": "時間的経過を示す抽象的な指示詞のため非視覚的",
+    "それもそうだ": "抽象的な同意表現のため非視覚的",
     "それ以上": "抽象的な比較・程度を表す副詞のため非視覚的",
     "それ以来": "抽象的な時間経過を示す接続詞のため非視覚的",
+    "それ程": "抽象的な程度を表す副詞のため非視覚的",
     "それ自体": "指示詞の抽象的な概念であり、直接的な視覚対象ではないため",
     "そん": "指示代名詞のため非視覚的",
     "そんなふうに": "指示代名詞および抽象的な様態のため非視覚的",
@@ -28272,9 +28395,11 @@
     "だからこそ": "接続詞のため非視覚的",
     "だからって": "接続詞のため非視覚的",
     "だけしか": "文法的な限定表現のため非視覚的",
+    "だけで": "助詞・機能語のため非視覚的",
     "だけでいい": "抽象的な限定表現のため非視覚的",
     "だけでなく": "接続詞・機能語のため非視覚的",
     "だったり": "助詞・助動詞の用法であり非視覚的",
+    "だったりして": "抽象的な推測表現のため非視覚的",
     "だったろう": "助動詞・推量表現のため非視覚的",
     "だらけ": "状態を表す副助詞のため非視覚的",
     "だれ": "代名詞のため非視覚的",
@@ -28289,12 +28414,14 @@
     "ちと": "副詞のため非視覚的",
     "ちゃう": "文法的な助詞・補助動詞のため非視覚的",
     "ちゅう": "文脈依存の助詞・接尾辞のため非視覚的",
+    "ちゅう事": "抽象的な接続詞・言い換え表現のため非視覚的",
     "ちょい": "抽象的な副詞のため直接的な視覚対象なし",
     "ちょいと": "副詞のため非視覚的",
     "ちょっ": "非視覚的な感嘆詞・副詞のため非視覚的",
     "ちょっぴり": "抽象的な副詞のため直接的な視覚対象なし",
     "ったく": "感嘆詞のため非視覚的",
     "ってのは": "助詞・助動詞の機能語のため非視覚的",
+    "って言うか": "接続詞・発話の修正表現のため非視覚的",
     "っぽい": "接尾辞であり、単体では非視覚的な文法要素",
     "ついさっき": "時間的抽象概念のため非視覚的",
     "ついで": "抽象的な機会を表す概念であり、直接的な視覚対象に欠けるため",
@@ -28330,6 +28457,7 @@
     "というもの": "抽象的な指示語・助詞のため非視覚的",
     "というものは": "抽象的な接続詞・指示表現のため非視覚的",
     "というわけだ": "文末表現の助詞・用法のため非視覚的",
+    "という訳": "抽象的な論理表現のため非視覚的",
     "といえど": "接続詞のため非視覚的",
     "といえば": "接続詞のため非視覚的",
     "といわれる": "受動態の助動詞であり、視覚的な対象を持たないため非視覚的",
@@ -28345,6 +28473,7 @@
     "ところでは": "接続詞のため非視覚的",
     "ところどころ": "抽象的な副詞のため直接的な視覚対象なし",
     "ところへ": "文法的な接続詞であり、直接的な視覚対象が存在しないため",
+    "としたら": "仮定を表す接続詞のため非視覚的",
     "としては": "助詞・機能語のため非視覚的",
     "とたん": "副詞のため非視覚的",
     "とたんに": "副詞のため直接的な視覚対象が存在しない",
@@ -28377,6 +28506,7 @@
     "どうでもいい": "抽象的な心理状態のため直接的な視覚対象なし",
     "どうでもよい": "抽象的な心理状態のため直接的な視覚対象なし",
     "どうと": "擬音語のため直接的な視覚対象が存在しない",
+    "どうなってる": "抽象的な状態表現のため非視覚的",
     "どうにも": "副詞のため非視覚的",
     "どうやったら": "抽象的な疑問詞のため非視覚的",
     "どう考えても": "抽象的な副詞句のため非視覚的",
@@ -28435,6 +28565,7 @@
     "における": "助詞・格助詞のため非視覚的",
     "にかけて": "文法的な接続助詞のため非視覚的",
     "にくい": "形容詞・助動詞のため非視覚的",
+    "にして": "助詞・接続詞のため非視覚的",
     "にしておく": "抽象的な動詞・助詞句のため非視覚的",
     "にすぎない": "抽象的な助動詞のため非視覚的",
     "につき": "助詞・接続詞のため非視覚的",
@@ -28464,6 +28595,7 @@
     "ねぇ": "感嘆詞・呼びかけのため非視覚的",
     "ねえ": "非視覚的な間投詞のため対象なし",
     "ねー": "非視覚的な感嘆詞・助詞のため対象なし",
+    "のか": "文末助詞のため非視覚的",
     "のせいで": "抽象的な原因・理由を示す助詞のため非視覚的",
     "のち": "抽象的な時間概念のため非視覚的",
     "の様に": "助詞・接続表現のため非視覚的",
@@ -28670,6 +28802,7 @@
     "一般": "抽象概念のため直接的な視覚対象なし",
     "一般的": "抽象的な概念のため直接的な視覚対象なし",
     "一見": "抽象的な副詞のため直接的な視覚対象なし",
+    "一言で言うと": "抽象的な表現のため非視覚的",
     "一通り": "抽象的な副詞のため視覚的対象が存在しない",
     "丁度": "抽象的な副詞のため非視覚的",
     "万が一": "抽象的な仮定表現のため非視覚的",
@@ -28745,6 +28878,7 @@
     "何でもない": "抽象的な概念のため非視覚的",
     "何とかなる": "抽象的な精神状態のため直接的な視覚対象なし",
     "何とも": "副詞のため非視覚的",
+    "何なん": "抽象的な疑問詞のため非視覚的",
     "何もかも": "抽象的な代名詞のため非視覚的",
     "何やら": "抽象的な副詞のため非視覚的",
     "何より": "抽象的な強調表現のため非視覚的",
@@ -28880,6 +29014,7 @@
     "存じる": "抽象的な動詞のため非視覚的",
     "存在感": "抽象概念のため直接的な視覚化は不可",
     "存続": "抽象的な概念のため直接的な視覚対象が存在しない",
+    "完全に": "抽象的な副詞のため直接的な視覚対象なし",
     "定める": "抽象的な動詞のため直接的な視覚対象なし",
     "定義": "抽象概念のため直接的な視覚表現が存在しない",
     "実のところ": "抽象的な接続詞のため非視覚的",
@@ -28959,6 +29094,7 @@
     "我": "抽象的な一人称代名詞のため非視覚的",
     "我が": "代名詞のため直接的な視覚対象が存在しない",
     "我らが": "代名詞のため直接的な視覚対象なし",
+    "所が": "接続詞のため非視覚的",
     "所へ": "文法的な接続詞・助詞のため非視覚的",
     "所詮": "抽象的な副詞のため非視覚的",
     "手っ取り早い": "抽象的な副詞のため非視覚的",
@@ -29010,6 +29146,7 @@
     "時々": "抽象的な頻度を表す副詞のため非視覚的",
     "時に": "接続詞および抽象的な副詞のため非視覚的",
     "時折": "抽象的な頻度を表す副詞のため非視覚的",
+    "時期的": "抽象的な概念のため非視覚的",
     "時点": "抽象的な時間概念のため非視覚的",
     "普段から": "抽象的な副詞のため非視覚的",
     "暫く": "抽象的な時間概念のため非視覚的",
@@ -29046,7 +29183,9 @@
     "機能": "抽象概念のため直接的な視覚化は困難",
     "次回": "抽象的な時間概念のため非視覚的",
     "次第": "抽象的な条件・依存関係のため非視覚的",
+    "止む無し": "抽象的な概念のため非視覚的",
     "正式": "抽象的な概念のため直接的な視覚対象なし",
+    "正式に": "抽象的な副詞のため非視覚的",
     "正直なところ": "抽象的な副詞句のため非視覚的",
     "正面から": "抽象的な概念のため、視覚的な具体例への変換が困難",
     "歳": "抽象的な概念のため直接的なイラストは存在しない",
@@ -29229,6 +29368,7 @@
     "革命": "抽象概念のため直接的な視覚対象なし",
     "頃合い": "抽象的な概念のため直接的な視覚対象なし",
     "頻繁": "抽象的な頻度を表す概念のため非視覚的",
+    "風に": "文法的な助詞および副詞的表現のため非視覚的",
     "騒動": "直接的な概念の視覚化が困難な抽象名詞のため",
     "１つ": "抽象的な数詞のため直接的な対象なし",
     "１回": "抽象的な回数を示す概念のため非視覚的",
@@ -29240,7 +29380,17 @@
     "４時": "直接的な時刻の概念は非視覚的"
   },
   "unverified": {
+    "100": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "16": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "18": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "1時": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "3000": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "30分": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "3階": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "5人": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "5分": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "ああん": "unverified in catalog: proposed targets ['「「あーん」」'] (LLM reason: 直接一致: 食べさせようとする動作)",
+    "あからさまに": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "あきれる": "unverified in catalog: proposed targets ['女の子のイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 呆れた表情の人物)",
     "あした": "unverified in catalog: proposed targets ['日付を表すイラスト文字「一昨々日・一昨日・昨日・今日・明日・明後日・明々後日・弥の明後日」'] (LLM reason: 直接一致: 日付を表すイラスト文字)",
     "あっけない": "unverified in catalog: proposed targets ['男の子のイラスト「驚いた顔」', '女の子のイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 期待外れや驚きの表情)",
@@ -29251,6 +29401,7 @@
     "あらあら": "unverified in catalog: proposed targets ['おばあさんのイラスト「驚いた顔」', 'お母さんのイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 驚いた表情の人物)",
     "あり得ない": "unverified in catalog: proposed targets ['男の子のイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 驚愕や困惑の表情)",
     "あーん": "unverified in catalog: proposed targets ['「「あーん」」'] (LLM reason: 直接一致: 食べさせようとしているシーン)",
+    "いいよ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "いけない": "unverified in catalog: proposed targets ['「混ぜるな危険」', '「子供による給油の禁止マーク」', '「駄々をこねる人」'] (LLM reason: 禁止事項や不適切な行動の視覚的表現)",
     "いたい": "unverified in catalog: proposed targets ['痛い顔をしている人', '怪我をして痛がっている人'] (LLM reason: 直接一致: 痛みを感じている様子)",
     "いってくる": "unverified in catalog: proposed targets ['玄関で靴を履いて出かける人', '手を振って見送る人'] (LLM reason: 動作の表現: 外出するシーンの視覚的模範)",
@@ -29262,14 +29413,18 @@
     "お楽しみ": "unverified in catalog: proposed targets ['「「お楽しみ」「お楽しみ会」のイラスト文字」', '「浮かれる人」', '「楽しそうに食事をする家族」'] (LLM reason: 直接一致: イラスト文字および楽しむ場面の具体例)",
     "お疲れさま": "unverified in catalog: proposed targets ['「おつかれさまでした」のイラスト文字', '「お疲れ様です」のイラスト文字'] (LLM reason: 直接一致: イラスト文字および挨拶のシーン)",
     "お疲れ様": "unverified in catalog: proposed targets ['「お疲れ様です」のイラスト文字'] (LLM reason: 直接一致: 挨拶の文字および労いのシーン)",
+    "かばい立て": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "か月": "unverified in catalog: proposed targets ['「ヶ月」のイラスト文字'] (LLM reason: 直接一致: 単位を表す文字のイラスト)",
     "きょう": "unverified in catalog: proposed targets ['日付を表すイラスト文字「一昨々日・一昨日・昨日・今日・明日・明後日・明々後日・弥の明後日」'] (LLM reason: 直接一致: 日付を表すイラスト文字)",
-    "この中": "unverified in catalog: proposed targets ['「「上下左右中」を表すイラスト」'] (LLM reason: 指示詞のため直接的な視覚対象ではなく、位置関係の模範を選択)",
     "ささやく": "unverified in catalog: proposed targets ['耳元で内緒話をする人', 'こっそり話をしている人'] (LLM reason: 視覚的模範: 耳元で話しかける様子)",
+    "さっさと": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "さま": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 直接一致: 敬称のイラスト文字)",
+    "しかたなく": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "しき": "unverified in catalog: proposed targets ['進級式のイラスト文字', '季節の校舎のイラスト「春夏秋冬」'] (LLM reason: 「しき」の語彙が抽象的で、文脈により「式典」や「四季」を指すため)",
     "じゃろ": "unverified in catalog: proposed targets ['おじいさんのイラスト「驚いた顔」'] (LLM reason: 語尾のニュアンスに基づく視覚的模範: 老人のキャラクター)",
+    "すき入れ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "すぐそば": "unverified in catalog: proposed targets ['隣にいる人', '寄り添う二人'] (LLM reason: 空間的な近接性を示す視覚的模範の不在)",
+    "すんな": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "ずらす": "unverified in catalog: proposed targets ['椅子を動かしている人', '物を移動させているイラスト'] (LLM reason: 動作の抽象性が高く、直接的な単語としてのイラストは存在しない)",
     "それはない": "unverified in catalog: proposed targets ['男の子のイラスト「驚いた顔」', 'お母さんのイラスト「驚いた顔」', 'おじいさんのイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 驚きや否定を表す表情のイラスト)",
     "ちょうどいい": "unverified in catalog: proposed targets ['サイズがぴったりな服を着ている人', 'ちょうど良い大きさのケーキ', 'ちょうど良いタイミングで到着した人'] (LLM reason: 抽象的な状態のため、視覚的な具体例への変換が必要)",
@@ -29307,6 +29462,8 @@
     "ニコニコ": "unverified in catalog: proposed targets ['ニコニコ笑っている人', '笑顔のキャラクター', '楽しそうな表情の人物'] (LLM reason: 直接一致: 笑顔の表情や人物の様子)",
     "ハハ": "unverified in catalog: proposed targets ['七草のイラスト「ごぎょう」'] (LLM reason: 直接一致: 植物のハハコグサ)",
     "バラバラ": "unverified in catalog: proposed targets ['バラバラの実の能力で分離しているキャラクター', 'バラバラに踊る子供たち'] (LLM reason: 抽象的な状態のため、具体的なバラバラの状況を模範として選択)",
+    "バーロー": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "パリスグリーン": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "メリット": "unverified in catalog: proposed targets ['「「メリットのイラスト文字」」'] (LLM reason: 直接一致: メリットのイラスト文字)",
     "ライン": "unverified in catalog: proposed targets ['ゴールテープを切る人', '境界線', '線画の素材'] (LLM reason: 文脈により意味が広範なため、代表的な視覚的対象を選択)",
     "ランク": "unverified in catalog: proposed targets ['いろいろな「人気ランキング」のイラスト文字'] (LLM reason: 視覚的模範: 人気ランキングの図解)",
@@ -29317,22 +29474,33 @@
     "三年": "unverified in catalog: proposed targets ['学年のイラスト文字「三年生」'] (LLM reason: 直接一致: 学年のイラスト文字)",
     "三年生": "unverified in catalog: proposed targets ['学年のイラスト文字「一年生～六年生」'] (LLM reason: 直接一致: 学年のイラスト文字)",
     "上手": "unverified in catalog: proposed targets ['褒められて喜んでいる人', '満点を取って喜んでいる子供', '上手に絵を描いている子供'] (LLM reason: 抽象的な概念のため、具体的な動作や状態の模範が必要)",
+    "上手に": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "上野": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "下品": "unverified in catalog: proposed targets ['不快な表情をしている人', '口の周りが汚い人'] (LLM reason: 抽象的な概念のため、具体的な行動や表情への置き換えが必要)",
     "不当": "unverified in catalog: proposed targets ['「「不当判決」」'] (LLM reason: 直接一致: 不当判決のイラスト)",
     "世界一": "unverified in catalog: proposed targets ['金メダルを首にかけて喜ぶ人', 'トロフィーを持つ人', '満面の笑みの優勝者'] (LLM reason: 抽象的な概念のため、具体的な象徴表現が必要)",
+    "並んで": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "中途半端": "unverified in catalog: proposed targets ['電車の席の中途半端な位置に座っている人', '勉強中のイラスト文字'] (LLM reason: 抽象的な概念のため、具体的な状況の模範が必要)",
     "久々": "unverified in catalog: proposed targets ['久しぶりに再会した人たち', '久しぶりに会った時の笑顔'] (LLM reason: 抽象的な時間経過のため、視覚的模範として再定義が必要)",
+    "九能": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "乱馬": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "予約": "unverified in catalog: proposed targets ['「予約」「予約不要」「要予約」のイラスト文字', '「予約受付中」のイラスト文字'] (LLM reason: 直接一致: 予約に関する文字や受付シーン)",
     "二分": "unverified in catalog: proposed targets ['半分に切ったイラスト', '左右で意見が分かれているイラスト'] (LLM reason: 抽象的な概念のため、具体的な分割や対立の場面を模範とする)",
     "二年生": "unverified in catalog: proposed targets ['学年のイラスト文字「一年生～六年生」'] (LLM reason: 直接一致: 学年のイラスト文字)",
     "五日": "unverified in catalog: proposed targets ['「１日目～９日目」のイラスト文字'] (LLM reason: 直接一致: 日程を表す日付のイラスト)",
     "人": "unverified in catalog: proposed targets ['いろいろな表情の人', 'いろいろな職業の人'] (LLM reason: 直接一致: 人物の基本概念)",
     "人気がある": "unverified in catalog: proposed targets ['行列ができている様子', 'にぎわっている街並み', '拍手をしている人々'] (LLM reason: 抽象的な状態のため、視覚的模範として「人々が集まっている様子」を提案)",
+    "今しかない": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "今のうち": "unverified in catalog: proposed targets ['「今だけ！」のイラスト文字'] (LLM reason: 視覚的模範: 期間限定や機会を強調する表現)",
     "仮": "unverified in catalog: proposed targets ['「（仮）」のイラスト文字'] (LLM reason: 直接一致: 未定を表す「（仮）」の文字)",
+    "仲良くなる": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "任天堂": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "佐藤": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "何か用": "unverified in catalog: proposed targets ['「なになに？」と耳を澄ます人', '話しかけられている人'] (LLM reason: 抽象的な問いかけのため、視覚的な模範となる対話シーンを選択)",
     "健気": "unverified in catalog: proposed targets ['一生懸命に頑張る子供', '涙を拭いて立ち上がる人', '小さな体で一生懸命働く動物'] (LLM reason: 抽象的な形容詞のため、具体的な行動や表情の模範が必要)",
     "備わる": "unverified in catalog: proposed targets ['設備が整ったホテルのイラスト', '道具が並んだデスクのイラスト', '荷物が入ったダンボール箱のイラスト'] (LLM reason: 抽象的な動詞のため、具体的な設備や道具の存在を示すシーンへ変換)",
+    "元太": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "光彦": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "再開": "unverified in catalog: proposed targets ['「営業再開！」のPOP素材'] (LLM reason: 直接一致: 営業再開のPOP素材)",
     "初め": "unverified in catalog: proposed targets ['始業式のイラスト文字', 'スタートラインのイラスト'] (LLM reason: 抽象的な概念のため、具体的な場面への変換が必要)",
     "刹那": "unverified in catalog: proposed targets ['「諸行無常」のイラスト文字'] (LLM reason: 抽象的な概念のため、仏教的表現または時間の象徴として解釈)",
@@ -29348,32 +29516,52 @@
     "同じくらい": "unverified in catalog: proposed targets ['ボールを比較している人のイラスト（女性）'] (LLM reason: 比較の概念を視覚化する模範的なシーン)",
     "名乗る": "unverified in catalog: proposed targets ['自己紹介をする人', '名刺を渡す人'] (LLM reason: 自己紹介や名刺交換の動作として視覚化可能)",
     "呼び名": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 直接一致: 名前や敬称を表すイラスト)",
+    "和葉": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "哀": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "品川": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "唯": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "商業": "unverified in catalog: proposed targets ['「「商業」のイラスト文字」', '「輸出」', '「雑貨屋」'] (LLM reason: 直接一致: 商業の文字および商業活動の具体例)",
+    "四の五の": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "四年": "unverified in catalog: proposed targets ['学年のイラスト文字「四年生」'] (LLM reason: 直接一致: 学年のイラスト文字)",
     "四方": "unverified in catalog: proposed targets ['「東西南北」のイラスト文字', '「方角」'] (LLM reason: 直接一致: 方角や方位を示すイラスト)",
+    "園子": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "外": "unverified in catalog: proposed targets ['公園の風景', '屋外の風景'] (LLM reason: 抽象的な概念のため、具体的な「屋外」の風景を模範とする)",
+    "大橋": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "天にも昇る気持ち": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "奥さん": "unverified in catalog: proposed targets ['お酌をする奥さんのイラスト', '妊娠中の奥さんと旦那さん', '出勤する旦那さんを見送る奥さん'] (LLM reason: 直接一致: 既婚女性や夫婦のイラスト)",
     "奥様": "unverified in catalog: proposed targets ['お酌をする奥さん', '出発する男性を見送る奥さん'] (LLM reason: 直接一致: 既婚女性のイラスト)",
     "好む": "unverified in catalog: proposed targets ['笑顔で食べている人', '美味しそうに食べている人'] (LLM reason: 抽象的な動詞のため、好意を示す具体的な表情や動作に変換)",
     "始まり": "unverified in catalog: proposed targets ['「スタート」と「ゴール」のイラスト文字'] (LLM reason: 視覚的模範: 開始を意味するスタートの文字)",
     "学年": "unverified in catalog: proposed targets ['学年のイラスト文字「一年生～六年生」', '「年」と「組」のイラスト文字'] (LLM reason: 直接一致: 学年を表す文字や表記のイラスト)",
+    "安室": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "定番": "unverified in catalog: proposed targets ['いろいろな「人気ランキング」のイラスト文字', 'いろいろなレストランで使うイラスト文字'] (LLM reason: 抽象概念のため、具体的な人気・定番を示す視覚的模範を選択)",
     "実物": "unverified in catalog: proposed targets ['「本物」のイラスト文字'] (LLM reason: 直接一致: 「本物」の文字または具体的な実物)",
     "実行": "unverified in catalog: proposed targets ['PDCAサイクル', 'OODAループ'] (LLM reason: ビジネスフレームワークにおける実行の工程)",
     "実践": "unverified in catalog: proposed targets ['PDCAサイクル'] (LLM reason: 抽象的な概念のため、具体的な行動やプロセスを示す図解を模範とする)",
     "客人": "unverified in catalog: proposed targets ['お客さん', '来客者', 'ゲスト'] (LLM reason: 直接一致: 来客者や客のイラスト)",
+    "小五郎": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "尾道": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "嵐山": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "工藤": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "市": "unverified in catalog: proposed targets ['街並み', 'ビル群', '都市の風景'] (LLM reason: 直接一致: 都市の風景や街並みのイラスト)",
     "帰す": "unverified in catalog: proposed targets ['帰宅する会社員', '家に帰る家族'] (LLM reason: 動作の対象が抽象的で直接的な視覚対象に欠けるため)",
+    "平次": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "平沢": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "年頃": "unverified in catalog: proposed targets ['制服を着た女子高生', 'おしゃれな若い女性', '中学生の男の子'] (LLM reason: 抽象的な概念のため、特定の年齢層の人物像を模範とする)",
     "引き締まる": "unverified in catalog: proposed targets ['腹筋が割れた男性', '背筋を伸ばして座っている人', '真剣な表情の人'] (LLM reason: 抽象的な状態のため、具体的な身体的・精神的模範を選択)",
     "張": "unverified in catalog: proposed targets ['星座のイラスト', '夜空のイラスト'] (LLM reason: 天文学の概念であり、直接的なイラストは存在しないため)",
+    "彦根": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "彦根城": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "律": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "従える": "unverified in catalog: proposed targets ['王様と従者', '上司と部下'] (LLM reason: 抽象的な動詞のため、視覚的な模範となる「従者」や「部下」の概念を抽出)",
     "復活": "unverified in catalog: proposed targets ['「リニューアル」のイラスト文字', 'イースターのイラスト「卵転がし」'] (LLM reason: 文脈により異なるが、リニューアルや復活祭の象徴が該当)",
     "念を押す": "unverified in catalog: proposed targets ['注意を促す人', '指差し確認をする人'] (LLM reason: 抽象的な動作のため、注意喚起や念押しを想起させる視覚的模範を選択)",
+    "性懲りもなく": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "性能": "unverified in catalog: proposed targets ['「省エネ性能」のイラスト文字', '「断熱性能」のイラスト文字'] (LLM reason: 抽象概念のため、具体的な性能を示す属性（省エネ・断熱）へ変換)",
     "性質": "unverified in catalog: proposed targets ['表情が豊かな人のイラスト', '喜怒哀楽の表情イラスト'] (LLM reason: 抽象概念のため、性格や感情の表情による視覚的模範を選択)",
     "情": "unverified in catalog: proposed targets ['いろいろな表情のキャラクター', 'いろいろな表情の女性', 'いろいろな表情の女の子'] (LLM reason: 抽象概念のため、感情を表す表情のイラストを視覚的模範とする)",
     "感情的": "unverified in catalog: proposed targets ['表情が豊かな人のイラスト（女性）', '表情が豊かな人のイラスト（男性）'] (LLM reason: 視覚的模範: 感情の起伏が激しい表情豊かな人)",
+    "憂": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "我が国": "unverified in catalog: proposed targets ['日本地図と国旗', '日本の風景'] (LLM reason: 直接一致: 日本の象徴的な風景や地図)",
     "戻って来る": "unverified in catalog: proposed targets ['帰宅する人', 'おかえりなさい'] (LLM reason: 動作の抽象表現のため、具体的な帰宅や再来のシーンを想定)",
     "手にする": "unverified in catalog: proposed targets ['物を持っている人'] (LLM reason: 動作の直接表現: 物を手に持っている様子)",
@@ -29383,29 +29571,45 @@
     "携わる": "unverified in catalog: proposed targets ['作業をしている人', '会議をしている人たち', 'ボランティア活動をする人'] (LLM reason: 抽象的な動詞のため、具体的な活動シーンへの置換が必要)",
     "改善": "unverified in catalog: proposed targets ['PDCAサイクル', 'ビジネスのイラスト「業績アップ」'] (LLM reason: 視覚的模範: ビジネスにおける改善のプロセスや成果)",
     "数名": "unverified in catalog: proposed targets ['数人のグループのイラスト', '会社員の集合イラスト'] (LLM reason: 視覚的模範: 少人数のグループのイラスト)",
+    "新一": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "新作": "unverified in catalog: proposed targets ['「新商品」のイラスト文字', '「最新」のイラスト文字', '「NEW」のイラスト文字'] (LLM reason: 直接一致: 新商品や最新を表すPOP素材)",
+    "新大阪": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "方針": "unverified in catalog: proposed targets ['PDCAサイクル', 'OODAループ'] (LLM reason: 抽象的な概念のため、具体的なビジネスプロセスへ変換)",
     "旧": "unverified in catalog: proposed targets ['古い建物', '昔の制服を着た人'] (LLM reason: 抽象的な概念のため、具体的な対象物への変換が必要)",
+    "昨夜": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "暴く": "unverified in catalog: proposed targets ['「ネタバレ禁止」のイラスト文字', '「公開」のイラスト文字'] (LLM reason: 抽象的な動詞のため、視覚的模範として「秘密」や「公開」を提案)",
     "曖昧": "unverified in catalog: proposed targets ['VUCAのマーク'] (LLM reason: 抽象概念のため、具体的なビジネス用語の象徴として抽出)",
     "最新": "unverified in catalog: proposed targets ['「最新」のイラスト文字'] (LLM reason: 直接一致: 「最新」の文字素材)",
+    "服部": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "期限": "unverified in catalog: proposed targets ['「「使用期限」「賞味期限」「消費期限」のイラスト文字」'] (LLM reason: 直接一致: 賞味期限や使用期限の文字)",
     "本体": "unverified in catalog: proposed targets ['「本体価格」のイラスト文字', '「本物」のイラスト文字'] (LLM reason: 抽象的な概念のため、具体的な物や価格表示に限定)",
+    "松本": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "格": "unverified in catalog: proposed targets ['いろいろな「人気ランキング」のイラスト文字'] (LLM reason: 抽象的な概念のため、視覚的な代替表現としてランキングを選択)",
+    "構いません": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "様": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 直接一致: 敬称のイラスト文字)",
+    "様あ見やがれ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "止む": "unverified in catalog: proposed targets ['雨がやんだ後の青空', '「雨天中止」のイラスト文字', '「おしまい」のイラスト文字'] (LLM reason: 文脈により雨や事象の停止を指すため、具体的な現象を抽出)",
+    "正直に": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "正真正銘": "unverified in catalog: proposed targets ['「本物」のイラスト文字'] (LLM reason: 直接一致: 「本物」のイラスト文字)",
+    "歩美": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "残される": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "毎年": "unverified in catalog: proposed targets ['「毎日」のイラスト文字'] (LLM reason: 直接一致: 毎年を表すイラスト文字)",
     "毎日": "unverified in catalog: proposed targets ['「毎日」のイラスト文字'] (LLM reason: 直接一致: 毎日を表すイラスト文字)",
     "毎晩": "unverified in catalog: proposed targets ['「毎日」のイラスト文字'] (LLM reason: 時間概念のため直接的な対象はなく、視覚的模範として「毎日」の文字を使用)",
     "毎月": "unverified in catalog: proposed targets ['「毎日・毎週・毎月・毎年・毎時間・毎分・毎秒」のイラスト文字'] (LLM reason: 直接一致: 毎月という文字のイラスト)",
+    "毛利": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "氏": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 直接一致: 敬称を表すイラスト文字)",
+    "江戸川": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "決まった": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "注目": "unverified in catalog: proposed targets ['「注目！」のイラスト文字'] (LLM reason: 直接一致: 注目を促す文字や視覚的象徴)",
     "洗う": "unverified in catalog: proposed targets ['手を洗うイラスト', '野菜を洗うイラスト', 'お米を洗うイラスト'] (LLM reason: 動作の具体例: 洗浄シーンのイラスト)",
     "派": "unverified in catalog: proposed targets ['いろいろなグループを表すイラスト文字'] (LLM reason: 直接一致: 団体や派閥を表すイラスト文字)",
     "派閥": "unverified in catalog: proposed targets ['いろいろなグループを表すイラスト文字'] (LLM reason: 直接一致: 団体や組織を表すイラスト文字)",
+    "深くなる": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "渋々": "unverified in catalog: proposed targets ['嫌そうにしている人', '困った表情の人物', '嫌々何かをする人'] (LLM reason: 視覚的模範: 嫌なことをしている表情や様子)",
     "溺れる": "unverified in catalog: proposed targets ['溺れる人のイラスト', 'ダイビングで溺れる事故のイラスト', 'お風呂で溺れる事故のイラスト'] (LLM reason: 直接一致: 水中での溺れる様子)",
+    "澪": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "灰原": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "無料": "unverified in catalog: proposed targets ['「無料！」のイラスト文字（POP）', '「入場無料」のイラスト文字'] (LLM reason: 直接一致: 無料を表現するPOPや看板のイラスト)",
     "無防備": "unverified in catalog: proposed targets ['ぐっすり眠っている人のイラスト', '油断している人のイラスト'] (LLM reason: 抽象的な概念のため、具体的な状況への置き換えが必要)",
     "片隅": "unverified in catalog: proposed targets ['部屋の隅', '街角'] (LLM reason: 抽象的な概念のため、具体的な場所の表現に限定)",
@@ -29423,21 +29627,44 @@
     "着信音": "unverified in catalog: proposed targets ['バイブで揺れる携帯電話のイラスト', 'ベルが鳴る電話のイラスト'] (LLM reason: 直接一致: 電話の着信シーン)",
     "着実": "unverified in catalog: proposed targets ['ビジネスのイラスト「業績アップ」'] (LLM reason: 抽象的な概念のため、視覚的模範として右肩上がりのグラフを選択)",
     "瞬く": "unverified in catalog: proposed targets ['まばたきをする人のイラスト'] (LLM reason: 直接一致: まばたきをする人のイラスト)",
+    "知らない": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "短期間": "unverified in catalog: proposed targets ['期間限定！のイラスト文字'] (LLM reason: 抽象的な時間概念のため、視覚的模範として「期間限定」を提案)",
+    "硬さ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "礼を言う": "unverified in catalog: proposed targets ['「「ありがとう」と言っている人」', '「お辞儀をする女性」', '「お辞儀をしている女性会社員」'] (LLM reason: 視覚的模範: お礼を伝える動作や場面)",
+    "神竜": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "秋山": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "秋葉原": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "秒": "unverified in catalog: proposed targets ['時刻を表すイラスト文字「時・分・秒・：」', '時計のイラスト 「30分毎の時間」'] (LLM reason: 直接一致: 時刻を表す文字および時計の概念)",
     "称号": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 直接一致する具体的な物体の不在)",
+    "空室": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "突然さ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "第6": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "第一志望": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "米花": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "紅葉": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "絶えず": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "網を張る": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "総合": "unverified in catalog: proposed targets ['総合のイラスト文字', '学校の教科のイラスト文字（ひらがな）'] (LLM reason: 直接一致: 学校の教科としてのイラスト文字)",
+    "緑亀": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "羽": "unverified in catalog: proposed targets ['羽のイラスト「白」'] (LLM reason: 直接一致: 羽根のイラスト)",
+    "羽田": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "聖王女": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "聞かせる": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "脱する": "unverified in catalog: proposed targets ['業績が回復しているグラフ', '笑顔のビジネスマン'] (LLM reason: 抽象的な動詞のため、状態の転換を示す視覚的模範を選択)",
+    "良かったら": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "良牙": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "落ち着いて": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "行けません": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "要": "unverified in catalog: proposed targets ['「予約」「予約不要」「要予約」のイラスト文字'] (LLM reason: 抽象的な概念のため、具体的な利用シーンである「要予約」を抽出)",
     "要望": "unverified in catalog: proposed targets ['お願いする人', '相談している人'] (LLM reason: 抽象的な概念のため、具体的な依頼・要望の場面を想定)",
     "見た目": "unverified in catalog: proposed targets ['可愛い女の子', 'おしゃれな人'] (LLM reason: 抽象的な概念のため、具体的な外見を示す対象が必要)",
+    "言わせる": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "話題になる": "unverified in catalog: proposed targets ['「ネットで話題！」のイラスト文字', '「SNSで話題！」のイラスト文字', '「話題の商品！」のイラスト文字'] (LLM reason: 視覚的模範: 人気や流行を示すイラスト文字)",
     "論理": "unverified in catalog: proposed targets ['OODAループ'] (LLM reason: 抽象概念のため直接的な視覚化は困難だが、関連する思考プロセスとして提示)",
     "足を止める": "unverified in catalog: proposed targets ['立ち止まっている人', '歩いていて振り返る人'] (LLM reason: 動作の停止を直接表す具体的な対象がないため、視覚的模範として再解釈)",
     "身を寄せる": "unverified in catalog: proposed targets ['寄り添う人たち', '家を訪ねる人', '誰かに頼る人'] (LLM reason: 抽象的な概念のため、具体的な動作や状況への置き換えが必要)",
     "身近": "unverified in catalog: proposed targets ['ご近所のイラスト文字'] (LLM reason: 抽象的な概念のため、視覚的な模範として「ご近所」を提案)",
+    "軽井沢": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "輩": "unverified in catalog: proposed targets ['いろいろなグループを表すイラスト文字'] (LLM reason: 直接一致: 団体や派閥を表すイラスト文字)",
     "迂闊": "unverified in catalog: proposed targets ['男の子のイラスト「驚いた顔」', 'おじいさんのイラスト「驚いた顔」'] (LLM reason: 視覚的模範: 焦りや失敗の表情)",
     "近寄る": "unverified in catalog: proposed targets ['握手をしている人達'] (LLM reason: 視覚的模範: 人が近づく動作や交流のシーン)",
@@ -29445,8 +29672,14 @@
     "追加": "unverified in catalog: proposed targets ['「増量中」のイラスト文字'] (LLM reason: 抽象的な概念のため、具体的な増量や追加の視覚的表現を選択)",
     "連れ戻す": "unverified in catalog: proposed targets ['連れて行く人', '家へ帰る人', '急いで走る人'] (LLM reason: 抽象的な動作のため、具体的な「連れて行く・戻る」シーンを想定)",
     "野郎": "unverified in catalog: proposed targets ['青年のイラスト「笑った顔」', '友達のイラスト「男」'] (LLM reason: 直接一致: 男性の人物像)",
+    "長さ": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "閣下": "unverified in catalog: proposed targets ['いろいろな敬称のイラスト文字'] (LLM reason: 敬称の概念: 敬称のイラスト文字)",
+    "阿笠": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "降谷": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "限定": "unverified in catalog: proposed targets ['「数量限定」のイラスト文字', '期間限定！のイラスト文字', '「限定！」のイラスト文字'] (LLM reason: 直接一致: 数量限定や期間限定の文字素材)",
+    "隙を見る": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "高木": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
+    "黒田": "Curated deck review: no reliable term-level illustration verified; generated proposal requires further semantic or catalog review.",
     "１": "unverified in catalog: proposed targets ['漢数字のイラスト文字'] (LLM reason: 直接一致: 漢数字のイラスト文字)",
     "１個": "unverified in catalog: proposed targets ['お一人様一つまでのイラスト文字'] (LLM reason: 直接一致する単一の物体概念は抽象的すぎるため、具体的な数量表現を選択)",
     "１年": "unverified in catalog: proposed targets ['「年度」のイラスト文字', '「2021」のイラスト文字'] (LLM reason: 直接一致: 年数や年度を表す文字)",
