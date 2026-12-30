@@ -1,5 +1,6 @@
 """Hermetic unit tests for LLM concepts lockfile management, verified pre-release fetching, and publishing."""
 import gzip
+import http.client
 import io
 import json
 import os
@@ -24,6 +25,7 @@ from scripts.synonyms.llm_release import (
     DEFAULT_ASSET_NAME,
     DEFAULT_GITHUB_REPO,
     LOCKFILE_SCHEMA_VERSION,
+    DisallowedReleaseRedirectError,
     _GitHubReleaseRedirectHandler,
     build_release_asset_url,
     compress_llm_concepts_deterministic,
@@ -99,15 +101,22 @@ def _make_lock_and_bytes(
 class _FakeHTTPResponse:
     """Minimal context-manager HTTP response stub for testing urllib downloads."""
 
-    def __init__(self, body: bytes, final_url: str) -> None:
+    def __init__(
+        self,
+        body: bytes,
+        final_url: str,
+        headers: Optional[Dict[str, str]] = None,
+    ) -> None:
         """Initialize stub response.
 
         Args:
             body: Response payload bytes.
             final_url: Final resolved URL reported by geturl().
+            headers: Optional HTTP response headers map.
         """
         self._stream = io.BytesIO(body)
         self._final_url = final_url
+        self.headers: Dict[str, str] = headers if headers is not None else {}
 
     def read(self, amt: int = -1) -> bytes:
         """Read up to amt bytes from the stub stream.
@@ -206,7 +215,7 @@ class TestLlmReleaseSecurityAndLockfile(unittest.TestCase):
         self.assertIsNotNone(allowed)
         self.assertEqual(allowed.full_url, "https://release-assets.githubusercontent.com/asset/123")
 
-        with self.assertRaises(urllib.error.URLError):
+        with self.assertRaises(DisallowedReleaseRedirectError):
             handler.redirect_request(
                 orig_req,
                 None,
@@ -216,7 +225,7 @@ class TestLlmReleaseSecurityAndLockfile(unittest.TestCase):
                 "http://objects.githubusercontent.com/asset/123",
             )
 
-        with self.assertRaises(urllib.error.URLError):
+        with self.assertRaises(DisallowedReleaseRedirectError):
             handler.redirect_request(
                 orig_req,
                 None,
@@ -226,7 +235,7 @@ class TestLlmReleaseSecurityAndLockfile(unittest.TestCase):
                 "https://attacker.example.com/llm_concepts.json.gz",
             )
 
-        with self.assertRaises(urllib.error.URLError):
+        with self.assertRaises(DisallowedReleaseRedirectError):
             handler.redirect_request(
                 orig_req,
                 None,
@@ -297,17 +306,33 @@ class TestLlmReleaseSecurityAndLockfile(unittest.TestCase):
 
         mock_opener.open.return_value = _FakeHTTPResponse(b"ok", "https://evil.example.com/spoof")
         with patch("urllib.request.build_opener", return_value=mock_opener):
-            with self.assertRaises(urllib.error.URLError):
+            with self.assertRaises(DisallowedReleaseRedirectError):
+                download_release_bytes(url, max_bytes=100)
+
+        # Truncated response shorter than Content-Length raises transient IncompleteRead
+        mock_opener.open.return_value = _FakeHTTPResponse(
+            b"short",
+            "https://objects.githubusercontent.com/ok",
+            headers={"Content-Length": "50"},
+        )
+        with patch("urllib.request.build_opener", return_value=mock_opener):
+            with self.assertRaises(http.client.IncompleteRead):
                 download_release_bytes(url, max_bytes=100)
 
     def test_validate_llm_concepts_payload_rejects_malformed_sections(self) -> None:
-        """Verify payload validator rejects non-dict roots, missing sections, and non-dict maps."""
+        """Verify payload validator rejects non-dict roots, missing sections, null positive sections, and non-dict maps."""
         with self.assertRaises(ValueError):
             validate_llm_concepts_payload(["not", "a", "dict"])
         with self.assertRaises(ValueError):
             validate_llm_concepts_payload({"schema_version": 1})
         with self.assertRaises(ValueError):
             validate_llm_concepts_payload({"concepts": ["not-dict"]})
+        with self.assertRaises(ValueError):
+            validate_llm_concepts_payload({"concepts": None, "rejected": {"完全": "abstract"}})
+        with self.assertRaises(ValueError):
+            validate_llm_concepts_payload({"tier2_concepts": None, "rejected": {"完全": "abstract"}})
+        with self.assertRaises(ValueError):
+            validate_llm_concepts_payload({"mappings": None, "rejected": {"完全": "abstract"}})
 
 
 class TestLlmReleaseFetchAndHydrate(unittest.TestCase):
@@ -454,6 +479,16 @@ class TestLlmReleaseFetchAndHydrate(unittest.TestCase):
         )
         with open(local_out, "rb") as f:
             self.assertEqual(f.read(), json_bytes)
+
+        # Confirm force=True with missing lockfile returns None even when local_out exists
+        missing_lock = os.path.join(self.temp_dir.name, "nonexistent.lock.json")
+        res_missing = hydrate_local_llm_concepts(
+            out_path=local_out,
+            lock_path=missing_lock,
+            cache_dir=self.cache_dir,
+            force=True,
+        )
+        self.assertIsNone(res_missing)
 
     def test_extract_counts_and_diff_fallback_to_mappings_when_concepts_empty(self) -> None:
         """Verify empty 'concepts' falls back to 'mappings' while non-empty 'concepts' takes precedence."""
@@ -720,6 +755,80 @@ class TestPublishLlmConceptsCli(unittest.TestCase):
             dry_run=True,
         )
         self.assertEqual(code, 1)
+
+    def test_publish_validates_generated_lockfile_before_dry_run_and_release_creation(self) -> None:
+        """Verify publish_llm_concepts rejects invalid/oversized lockfile data before dry-run or gh release create."""
+        def _fake_view(cmd: List[str], **_kwargs: Any) -> subprocess.CompletedProcess:
+            """Simulate unused release tag."""
+            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="release not found")
+
+        with (
+            patch("scripts.publish_llm_concepts.subprocess.run", side_effect=_fake_view) as mock_run,
+            patch("scripts.synonyms.llm_release.MAX_UNCOMPRESSED_BYTES", 10),
+        ):
+            code_dry, planned = publish_llm_concepts(
+                in_path=self.in_path,
+                lock_path=self.lock_path,
+                catalog_path=self.db_path,
+                tag="llm-concepts-20261230",
+                cache_dir=self.cache_dir,
+                dry_run=True,
+            )
+            code_real, _ = publish_llm_concepts(
+                in_path=self.in_path,
+                lock_path=self.lock_path,
+                catalog_path=self.db_path,
+                tag="llm-concepts-20261230",
+                cache_dir=self.cache_dir,
+                dry_run=False,
+            )
+
+        self.assertEqual(code_dry, 1)
+        self.assertIsNone(planned)
+        self.assertEqual(code_real, 1)
+        # Ensure gh release create was never invoked
+        self.assertTrue(all(call.args[0][:3] == ["gh", "release", "view"] for call in mock_run.call_args_list))
+
+    def test_publish_notes_use_prev_lock_counts_when_prev_snapshot_unavailable(self) -> None:
+        """Verify release notes use prev_lock counts and mark diff unavailable when prior snapshot fetch fails."""
+        _, _, prev_lock = _make_lock_and_bytes(tag="llm-concepts-20261229")
+        write_llm_concepts_lockfile(prev_lock, self.lock_path)
+
+        updated = _sample_concepts_payload()
+        updated["concepts"]["犬"] = ["可愛い猫"]
+        with open(self.in_path, "w", encoding="utf-8") as f:
+            json.dump(updated, f, ensure_ascii=False, indent=2)
+
+        captured_notes: List[str] = []
+
+        def _fake_run(cmd: List[str], **_kwargs: Any) -> subprocess.CompletedProcess:
+            """Capture release notes passed to gh release create."""
+            if cmd[:3] == ["gh", "release", "view"]:
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="release not found")
+            if cmd[:3] == ["gh", "release", "create"]:
+                notes_idx = cmd.index("--notes-file") + 1
+                with open(cmd[notes_idx], "r", encoding="utf-8") as f_notes:
+                    captured_notes.append(f_notes.read())
+                return subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr="")
+            raise AssertionError(f"Unexpected cmd: {cmd}")
+
+        with (
+            patch("scripts.publish_llm_concepts.subprocess.run", side_effect=_fake_run),
+            patch("scripts.publish_llm_concepts._load_previous_snapshot", return_value=None),
+        ):
+            code, _ = publish_llm_concepts(
+                in_path=self.in_path,
+                lock_path=self.lock_path,
+                catalog_path=self.db_path,
+                tag="llm-concepts-20261230",
+                cache_dir=self.cache_dir,
+            )
+
+        self.assertEqual(code, 0)
+        self.assertEqual(len(captured_notes), 1)
+        notes = captured_notes[0]
+        self.assertIn("| Tier 1 (`concepts`) | 1 | 2 | n/a | n/a | n/a |", notes)
+        self.assertIn("Detailed per-term diff unavailable", notes)
 
 
 if __name__ == "__main__":

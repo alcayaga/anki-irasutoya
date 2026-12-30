@@ -35,6 +35,7 @@ from scripts.synonyms.llm_release import (  # noqa: E402
     load_llm_concepts_lockfile,
     summarize_concept_diff,
     validate_llm_concepts_payload,
+    validate_lockfile_data,
     validate_release_tag,
     write_llm_concepts_lockfile,
 )
@@ -334,15 +335,26 @@ def publish_llm_concepts(
         "generated_at": str(data.get("generated_at") or ""),
         "counts": new_counts,
     }
+    try:
+        validate_lockfile_data(new_lock, lock_label=lock_path)
+    except ValueError as exc:
+        logger.error("Generated lockfile failed validation before release creation: %s", exc)
+        return 1, None
 
     prev_data = _load_previous_snapshot(prev_lock, lock_path=lock_path, cache_dir=cache_dir)
-    diff_summary = summarize_concept_diff(prev_data, data)
     prev_tag = prev_lock["tag"] if prev_lock else None
+    if prev_lock is not None and prev_data is None:
+        diff_summary = None
+        prev_counts: Optional[Dict[str, int]] = prev_lock["counts"]
+    else:
+        diff_summary = summarize_concept_diff(prev_data, data)
+        prev_counts = None
     notes = format_release_notes(
         tag=resolved_tag,
         lock_data=new_lock,
         diff_summary=diff_summary,
         prev_tag=prev_tag,
+        prev_counts=prev_counts,
     )
 
     if dry_run:

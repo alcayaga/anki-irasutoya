@@ -44,6 +44,7 @@ from scripts.synonyms.kaishi import (  # noqa: E402
     zstandard,
 )
 from scripts.synonyms.llm_release import (  # noqa: E402
+    DisallowedReleaseRedirectError,
     fetch_llm_concepts_from_lockfile,
 )
 from scripts.synonyms.sudachi import (  # noqa: E402
@@ -95,8 +96,9 @@ __all__ = [
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("build_synonyms")
 
-# Distinct exit code for deterministic lockfile/integrity failures (missing file, bad schema, SHA mismatch, bad gzip)
+# Distinct exit code for deterministic lockfile/integrity failures (missing file, bad schema, SHA mismatch, bad gzip, HTTP 400/404/410, blocked redirect)
 LLM_LOCK_INTEGRITY_EXIT_CODE = 3
+PERMANENT_LLM_HTTP_STATUS_CODES = frozenset({400, 404, 410})
 
 
 def main(argv: Sequence[str]) -> int:
@@ -210,6 +212,25 @@ def main(argv: Sequence[str]) -> int:
                 lock_path=args.llm_lock,
                 cache_dir=args.cache_dir,
             )
+        except DisallowedReleaseRedirectError as exc:
+            logger.error("Blocked redirect while fetching LLM concepts (%s): %s", args.llm_lock, exc)
+            return LLM_LOCK_INTEGRITY_EXIT_CODE
+        except urllib.error.HTTPError as exc:
+            if exc.code in PERMANENT_LLM_HTTP_STATUS_CODES:
+                logger.error(
+                    "Permanent HTTP %d fetching LLM concepts from lockfile %s: %s",
+                    exc.code,
+                    args.llm_lock,
+                    exc,
+                )
+                return LLM_LOCK_INTEGRITY_EXIT_CODE
+            logger.error(
+                "Transient HTTP %d fetching LLM concepts from lockfile %s: %s",
+                exc.code,
+                args.llm_lock,
+                exc,
+            )
+            return 1
         except (urllib.error.URLError, http.client.HTTPException, TimeoutError) as exc:
             logger.error("Transient failure fetching LLM concepts from lockfile %s: %s", args.llm_lock, exc)
             return 1

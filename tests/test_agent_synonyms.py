@@ -3942,6 +3942,19 @@ class TestRejectionBlocklistAndCanonicalTitle(unittest.TestCase):
         self.assertEqual(rc_fail, 1)
         mock_compile.assert_not_called()
 
+        # Real hydration helper must also reject --pull-llm when --lock is missing even if --out exists
+        missing_lock = os.path.join(self.temp_dir.name, "missing.lock.json")
+        with patch.object(agent_cli, "run_ollama_compile", return_value=True) as mock_compile_missing:
+            rc_missing_lock = agent_cli.main([
+                "--catalog", self.db_path,
+                "--out", out_path,
+                "--lock", missing_lock,
+                "--pull-llm",
+                "--terms", "猫",
+            ])
+        self.assertEqual(rc_missing_lock, 1)
+        mock_compile_missing.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

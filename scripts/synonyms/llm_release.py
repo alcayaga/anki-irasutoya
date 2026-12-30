@@ -1,6 +1,7 @@
 """Lockfile management, verified GitHub pre-release fetching, and diffing for LLM concepts."""
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import logging
@@ -163,6 +164,10 @@ def is_allowed_release_url(url: str, allow_redirect_hosts: bool = False) -> bool
     return False
 
 
+class DisallowedReleaseRedirectError(urllib.error.URLError):
+    """Raised when a GitHub release request redirects to a disallowed scheme or host."""
+
+
 class _GitHubReleaseRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Redirect handler enforcing HTTPS and GitHub release CDN host allowlist."""
 
@@ -193,7 +198,7 @@ class _GitHubReleaseRedirectHandler(urllib.request.HTTPRedirectHandler):
         """
         resolved = urllib.parse.urljoin(req.full_url, newurl)
         if not is_allowed_release_url(resolved, allow_redirect_hosts=True):
-            raise urllib.error.URLError(
+            raise DisallowedReleaseRedirectError(
                 f"Blocked redirect to disallowed release URL: {resolved}"
             )
         return super().redirect_request(req, fp, code, msg, headers, resolved)
@@ -226,7 +231,10 @@ def validate_llm_concepts_payload(
     if not has_known_section:
         raise ValueError(f"No recognized concept or rejection sections found in {source_label}")
 
-    for field in ("concepts", "mappings", "tier2_concepts", "rejected", "unverified", "aliases"):
+    for field in ("concepts", "mappings", "tier2_concepts"):
+        if field in data and not isinstance(data[field], dict):
+            raise ValueError(f"Invalid '{field}' structure in {source_label}: expected object")
+    for field in ("rejected", "unverified", "aliases"):
         if field in data and data[field] is not None and not isinstance(data[field], dict):
             raise ValueError(f"Invalid '{field}' structure in {source_label}: expected object")
 
@@ -503,7 +511,7 @@ def download_release_bytes(
     with opener.open(req, timeout=timeout) as resp:
         final_url = resp.geturl()
         if not is_allowed_release_url(final_url, allow_redirect_hosts=True):
-            raise urllib.error.URLError(
+            raise DisallowedReleaseRedirectError(
                 f"Blocked final response from disallowed release URL: {final_url}"
             )
         while True:
@@ -516,6 +524,15 @@ def download_release_bytes(
                 raise ValueError(
                     f"Downloaded release asset from {url} exceeds limit ({max_bytes} bytes)"
                 )
+        headers = getattr(resp, "headers", None)
+        expected_cl = headers.get("Content-Length") if headers is not None else None
+        if expected_cl is not None:
+            try:
+                expected_len = int(str(expected_cl).strip())
+            except ValueError:
+                expected_len = -1
+            if expected_len >= 0 and len(buf) < expected_len:
+                raise http.client.IncompleteRead(bytes(buf), expected_len - len(buf))
     return bytes(buf)
 
 
@@ -698,6 +715,8 @@ def hydrate_local_llm_concepts(
     """
     abs_out = os.path.abspath(out_path)
     if not os.path.isfile(lock_path):
+        if force:
+            return None
         return abs_out if os.path.isfile(abs_out) else None
 
     lock = load_llm_concepts_lockfile(lock_path)
@@ -788,16 +807,18 @@ def summarize_concept_diff(
 def format_release_notes(
     tag: str,
     lock_data: Dict[str, Any],
-    diff_summary: Dict[str, Any],
+    diff_summary: Optional[Dict[str, Any]],
     prev_tag: Optional[str] = None,
+    prev_counts: Optional[Dict[str, int]] = None,
 ) -> str:
     """Format concise Markdown release notes for an immutable LLM concepts pre-release.
 
     Args:
         tag: Release tag being published.
         lock_data: Lockfile dictionary for the new release.
-        diff_summary: Output from summarize_concept_diff().
+        diff_summary: Output from summarize_concept_diff(), or None when previous snapshot was unavailable.
         prev_tag: Previous lockfile tag if updating an existing release lineage.
+        prev_counts: Previous section counts from prior lockfile when diff_summary is None.
 
     Returns:
         Markdown-formatted GitHub pre-release body.
@@ -828,31 +849,44 @@ def format_release_notes(
         "rejected": "Rejected (`rejected`)",
         "unverified": "Unverified (`unverified`)",
     }
-    for section in CONCEPT_SECTION_KEYS:
-        sec = diff_summary[section]
-        lines.append(
-            f"| {labels[section]} | {sec['prev_count']:,} | {counts[section]:,} | "
-            f"+{sec['added_count']:,} | -{sec['removed_count']:,} | ~{sec['modified_count']:,} |"
-        )
-
-    if prev_tag:
-        sample_blocks: List[str] = []
+    if diff_summary is None:
+        fallback_prev = prev_counts or {}
+        for section in CONCEPT_SECTION_KEYS:
+            prev_val = fallback_prev.get(section)
+            prev_cell = f"{prev_val:,}" if isinstance(prev_val, int) else "n/a"
+            lines.append(
+                f"| {labels[section]} | {prev_cell} | {counts[section]:,} | n/a | n/a | n/a |"
+            )
+        lines.extend([
+            "",
+            "_Detailed per-term diff unavailable because the previous snapshot could not be fetched._",
+        ])
+    else:
         for section in CONCEPT_SECTION_KEYS:
             sec = diff_summary[section]
-            parts: List[str] = []
-            if sec["added_samples"]:
-                extra = f" (+{sec['added_count'] - len(sec['added_samples'])} more)" if sec["added_count"] > len(sec["added_samples"]) else ""
-                parts.append(f"added: {', '.join(sec['added_samples'])}{extra}")
-            if sec["removed_samples"]:
-                extra = f" (+{sec['removed_count'] - len(sec['removed_samples'])} more)" if sec["removed_count"] > len(sec["removed_samples"]) else ""
-                parts.append(f"removed: {', '.join(sec['removed_samples'])}{extra}")
-            if sec["modified_samples"]:
-                extra = f" (+{sec['modified_count'] - len(sec['modified_samples'])} more)" if sec["modified_count"] > len(sec["modified_samples"]) else ""
-                parts.append(f"modified: {', '.join(sec['modified_samples'])}{extra}")
-            if parts:
-                sample_blocks.append(f"- **{labels[section]}**: {'; '.join(parts)}")
-        if sample_blocks:
-            lines.extend(["", "### Sample Changes", *sample_blocks])
+            lines.append(
+                f"| {labels[section]} | {sec['prev_count']:,} | {counts[section]:,} | "
+                f"+{sec['added_count']:,} | -{sec['removed_count']:,} | ~{sec['modified_count']:,} |"
+            )
+
+        if prev_tag:
+            sample_blocks: List[str] = []
+            for section in CONCEPT_SECTION_KEYS:
+                sec = diff_summary[section]
+                parts: List[str] = []
+                if sec["added_samples"]:
+                    extra = f" (+{sec['added_count'] - len(sec['added_samples'])} more)" if sec["added_count"] > len(sec["added_samples"]) else ""
+                    parts.append(f"added: {', '.join(sec['added_samples'])}{extra}")
+                if sec["removed_samples"]:
+                    extra = f" (+{sec['removed_count'] - len(sec['removed_samples'])} more)" if sec["removed_count"] > len(sec["removed_samples"]) else ""
+                    parts.append(f"removed: {', '.join(sec['removed_samples'])}{extra}")
+                if sec["modified_samples"]:
+                    extra = f" (+{sec['modified_count'] - len(sec['modified_samples'])} more)" if sec["modified_count"] > len(sec["modified_samples"]) else ""
+                    parts.append(f"modified: {', '.join(sec['modified_samples'])}{extra}")
+                if parts:
+                    sample_blocks.append(f"- **{labels[section]}**: {'; '.join(parts)}")
+            if sample_blocks:
+                lines.extend(["", "### Sample Changes", *sample_blocks])
 
     lines.append("")
     return "\n".join(lines)

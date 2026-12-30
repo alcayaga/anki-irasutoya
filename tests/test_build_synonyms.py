@@ -1,6 +1,7 @@
 """Unit tests for the synonym build and validation CLI (scripts/build_synonyms.py)."""
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -1687,6 +1688,46 @@ class TestBuildSynonyms(unittest.TestCase):
                 "--llm-lock", "transient.lock.json",
             ])
         self.assertEqual(rc_transient, 1)
+
+        from scripts.synonyms.llm_release import DisallowedReleaseRedirectError
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=DisallowedReleaseRedirectError("blocked host"),
+        ):
+            rc_redirect = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "redirect.lock.json",
+            ])
+        self.assertEqual(rc_redirect, 3)
+
+        for status_code, expected_rc in ((404, 3), (410, 3), (503, 1)):
+            http_err = urllib.error.HTTPError(
+                url="https://github.com/alcayaga/anki-irasutoya/releases/download/t/a.json.gz",
+                code=status_code,
+                msg="err",
+                hdrs={},
+                fp=None,
+            )
+            with patch(
+                "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+                side_effect=http_err,
+            ):
+                rc_http = main([
+                    "--catalog", self.db_path,
+                    "--llm-lock", f"http_{status_code}.lock.json",
+                ])
+            self.assertEqual(rc_http, expected_rc)
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=http.client.IncompleteRead(b"partial", 10),
+        ):
+            rc_incomplete = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "incomplete.lock.json",
+            ])
+        self.assertEqual(rc_incomplete, 1)
 
     def test_main_cli_jpdb_works_with_llm_lock(self) -> None:
         """Verify --jpdb works together with --llm-lock without triggering --llm error."""
