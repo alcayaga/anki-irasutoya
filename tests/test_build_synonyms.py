@@ -1,5 +1,7 @@
 """Unit tests for the synonym build and validation CLI (scripts/build_synonyms.py)."""
+import gzip
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -1593,6 +1595,156 @@ class TestBuildSynonyms(unittest.TestCase):
         self.assertEqual(rows["ネコ"], "猫")
         self.assertIn("様にする", rows)
 
+    def test_main_cli_llm_lock_fetches_and_populates(self) -> None:
+        """Verify build_synonyms --llm-lock fetches verified snapshot and populates catalog."""
+        cached_json = os.path.join(self.temp_dir.name, "cached_llm.json")
+        with open(cached_json, "w", encoding="utf-8") as f:
+            json.dump({"concepts": {"猫": ["猫"]}, "tier2_concepts": {}, "rejected": {}}, f)
+
+        lock_path = os.path.join(self.temp_dir.name, "llm_concepts.lock.json")
+        with patch("scripts.build_synonyms.fetch_llm_concepts_from_lockfile", return_value=cached_json) as mock_fetch:
+            rc = main([
+                "--catalog", self.db_path,
+                "--llm-lock", lock_path,
+                "--cache-dir", self.temp_dir.name,
+            ])
+
+        self.assertEqual(rc, 0)
+        mock_fetch.assert_called_once_with(lock_path=lock_path, cache_dir=self.temp_dir.name)
+
+        conn = sqlite3.connect(self.db_path)
+        cur = conn.cursor()
+        cur.execute("SELECT term, target, source FROM synonyms WHERE source = 'llm_concept'")
+        rows = cur.fetchall()
+        conn.close()
+        self.assertIn(("猫", "猫", "llm_concept"), rows)
+
+    def test_main_cli_llm_and_llm_lock_mutually_exclusive(self) -> None:
+        """Verify passing both --llm and --llm-lock exits with a CLI usage error."""
+        with self.assertRaises(SystemExit) as ctx:
+            main([
+                "--catalog", self.db_path,
+                "--llm", "a.json",
+                "--llm-lock", "b.lock.json",
+            ])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_main_cli_llm_lock_fetch_error_returns_nonzero(self) -> None:
+        """Verify build_synonyms --llm-lock distinguishes integrity errors (3) from transient network errors (1)."""
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=ValueError("SHA-256 mismatch"),
+        ):
+            rc_integrity = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "missing.lock.json",
+            ])
+        self.assertEqual(rc_integrity, 3)
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=FileNotFoundError("no lockfile"),
+        ):
+            rc_missing = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "missing.lock.json",
+            ])
+        self.assertEqual(rc_missing, 3)
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=gzip.BadGzipFile("Not a gzipped file"),
+        ):
+            rc_bad_gz = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "badgz.lock.json",
+            ])
+        self.assertEqual(rc_bad_gz, 3)
+
+        with (
+            patch(
+                "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+                side_effect=ValueError("malformed lockfile"),
+            ),
+            patch(
+                "scripts.build_synonyms.fetch_jpdb_freq_github",
+                side_effect=urllib.error.URLError("jpdb offline"),
+            ) as mock_jpdb,
+        ):
+            rc_before_jpdb = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "bad.lock.json",
+                "--jpdb-github",
+            ])
+        self.assertEqual(rc_before_jpdb, 3)
+        mock_jpdb.assert_not_called()
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=urllib.error.URLError("temporary network outage"),
+        ):
+            rc_transient = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "transient.lock.json",
+            ])
+        self.assertEqual(rc_transient, 1)
+
+        from scripts.synonyms.llm_release import DisallowedReleaseRedirectError
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=DisallowedReleaseRedirectError("blocked host"),
+        ):
+            rc_redirect = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "redirect.lock.json",
+            ])
+        self.assertEqual(rc_redirect, 3)
+
+        for status_code, expected_rc in ((404, 3), (410, 3), (503, 1)):
+            http_err = urllib.error.HTTPError(
+                url="https://github.com/alcayaga/anki-irasutoya/releases/download/t/a.json.gz",
+                code=status_code,
+                msg="err",
+                hdrs={},
+                fp=None,
+            )
+            with patch(
+                "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+                side_effect=http_err,
+            ):
+                rc_http = main([
+                    "--catalog", self.db_path,
+                    "--llm-lock", f"http_{status_code}.lock.json",
+                ])
+            self.assertEqual(rc_http, expected_rc)
+
+        with patch(
+            "scripts.build_synonyms.fetch_llm_concepts_from_lockfile",
+            side_effect=http.client.IncompleteRead(b"partial", 10),
+        ):
+            rc_incomplete = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "incomplete.lock.json",
+            ])
+        self.assertEqual(rc_incomplete, 1)
+
+    def test_main_cli_jpdb_works_with_llm_lock(self) -> None:
+        """Verify --jpdb works together with --llm-lock without triggering --llm error."""
+        tsv_path = os.path.join(self.temp_dir.name, "jpdb_lock.tsv")
+        with open(tsv_path, "w", encoding="utf-8") as f:
+            f.write("term\treading\tfrequency\tkana_frequency\n猫\tねこ\t500\t\n")
+        cached_json = os.path.join(self.temp_dir.name, "cached_llm_jpdb.json")
+        with open(cached_json, "w", encoding="utf-8") as f:
+            json.dump({"concepts": {"猫": ["猫"]}, "tier2_concepts": {}, "rejected": {}}, f)
+
+        with patch("scripts.build_synonyms.fetch_llm_concepts_from_lockfile", return_value=cached_json):
+            rc = main([
+                "--catalog", self.db_path,
+                "--llm-lock", "fake.lock.json",
+                "--jpdb", tsv_path,
+            ])
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":

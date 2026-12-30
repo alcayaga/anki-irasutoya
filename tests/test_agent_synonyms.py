@@ -2136,9 +2136,10 @@ class TestOllamaAgentCompiler(unittest.TestCase):
             self.assertEqual(kwargs.get("terms"), "犬,猫")
 
         # Verify failure return code propagation
-        with patch("scripts.agent_synonyms.run_ollama_compile", return_value=False):
-            code_fail = main(["--catalog", self.db_path])
+        with patch("scripts.agent_synonyms.run_ollama_compile", return_value=False) as mock_fail_compile:
+            code_fail = main(["--catalog", self.db_path, "--out", llm_out])
             self.assertEqual(code_fail, 1)
+            mock_fail_compile.assert_called_once()
 
         # Verify --help formatting
         buf = io.StringIO()
@@ -2993,12 +2994,14 @@ class TestPullModelsAndEmbedPresearch(unittest.TestCase):
 
     def test_main_cli_agent_synonyms_new_flags(self) -> None:
         """Verify agent_synonyms main CLI passes --embed-model, --no-embed, --recheck-rejected, --pull-models."""
+        llm_out = os.path.join(self.temp_dir.name, "new_flags_llm.json")
         with (
             patch("scripts.agent_synonyms.run_ollama_compile", return_value=True) as mock_compile,
             patch("scripts.pull_models.pull_declared_models", return_value=True) as mock_pull,
         ):
             code = main([
                 "--catalog", self.db_path,
+                "--out", llm_out,
                 "--embed-model", "custom-embed:latest",
                 "--no-embed",
                 "--recheck-rejected",
@@ -3867,6 +3870,93 @@ class TestRejectionBlocklistAndCanonicalTitle(unittest.TestCase):
 
         # The forbidden callout target must have been dropped and the valid target kept
         self.assertEqual(updated_data["concepts"]["さま"], ["可愛い猫"])
+
+    def test_agent_main_auto_hydrates_missing_default_out_from_lockfile(self) -> None:
+        """Verify agent_synonyms.main auto-hydrates missing default --out when lockfile exists."""
+        from scripts import agent_synonyms as agent_cli
+
+        fake_default_out = os.path.join(self.temp_dir.name, "default_llm_concepts.json")
+        fake_lock = os.path.join(self.temp_dir.name, "llm_concepts.lock.json")
+        with open(fake_lock, "w", encoding="utf-8") as f:
+            f.write("{}")
+
+        with (
+            patch.object(agent_cli, "DEFAULT_LLM_CONCEPTS_PATH", fake_default_out),
+            patch.object(agent_cli, "hydrate_local_llm_concepts", return_value=fake_default_out) as mock_hydrate,
+            patch.object(agent_cli, "run_ollama_compile", return_value=True) as mock_compile,
+        ):
+            rc = agent_cli.main([
+                "--catalog", self.db_path,
+                "--out", fake_default_out,
+                "--lock", fake_lock,
+                "--terms", "猫",
+            ])
+
+        self.assertEqual(rc, 0)
+        mock_hydrate.assert_called_once_with(
+            out_path=fake_default_out,
+            lock_path=fake_lock,
+            cache_dir=".catalog_cache",
+            force=False,
+        )
+        mock_compile.assert_called_once()
+
+    def test_agent_main_pull_llm_forces_hydration_and_aborts_on_error(self) -> None:
+        """Verify --pull-llm forces lockfile hydration and aborts with exit 1 on failure."""
+        from scripts import agent_synonyms as agent_cli
+
+        out_path = os.path.join(self.temp_dir.name, "custom_llm.json")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write("{}")
+        fake_lock = os.path.join(self.temp_dir.name, "llm_concepts.lock.json")
+        with open(fake_lock, "w", encoding="utf-8") as f:
+            f.write("{}")
+
+        with (
+            patch.object(agent_cli, "hydrate_local_llm_concepts", return_value=out_path) as mock_hydrate,
+            patch.object(agent_cli, "run_ollama_compile", return_value=True),
+        ):
+            rc = agent_cli.main([
+                "--catalog", self.db_path,
+                "--out", out_path,
+                "--lock", fake_lock,
+                "--pull-llm",
+                "--terms", "猫",
+            ])
+        self.assertEqual(rc, 0)
+        mock_hydrate.assert_called_once_with(
+            out_path=out_path,
+            lock_path=fake_lock,
+            cache_dir=".catalog_cache",
+            force=True,
+        )
+
+        with (
+            patch.object(agent_cli, "hydrate_local_llm_concepts", side_effect=ValueError("bad hash")),
+            patch.object(agent_cli, "run_ollama_compile", return_value=True) as mock_compile,
+        ):
+            rc_fail = agent_cli.main([
+                "--catalog", self.db_path,
+                "--out", out_path,
+                "--lock", fake_lock,
+                "--pull-llm",
+                "--terms", "猫",
+            ])
+        self.assertEqual(rc_fail, 1)
+        mock_compile.assert_not_called()
+
+        # Real hydration helper must also reject --pull-llm when --lock is missing even if --out exists
+        missing_lock = os.path.join(self.temp_dir.name, "missing.lock.json")
+        with patch.object(agent_cli, "run_ollama_compile", return_value=True) as mock_compile_missing:
+            rc_missing_lock = agent_cli.main([
+                "--catalog", self.db_path,
+                "--out", out_path,
+                "--lock", missing_lock,
+                "--pull-llm",
+                "--terms", "猫",
+            ])
+        self.assertEqual(rc_missing_lock, 1)
+        mock_compile_missing.assert_not_called()
 
 
 if __name__ == "__main__":

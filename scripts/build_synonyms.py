@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build and validation CLI for Irasutoya concept maps and synonym dictionaries in SQLite."""
 import argparse
+import gzip
 import http.client
 import logging
 import os
@@ -17,6 +18,7 @@ if REPO_ROOT not in sys.path:
 from scripts.synonyms.common import (  # noqa: E402
     DEFAULT_BILINGUAL_CONCEPTS_PATH,
     DEFAULT_CATALOG_PATH,
+    DEFAULT_LLM_CONCEPTS_LOCK_PATH,
     DEFAULT_LLM_CONCEPTS_PATH,
     _readonly_catalog_uri,
     filter_relevant_illustrations,
@@ -41,6 +43,10 @@ from scripts.synonyms.kaishi import (  # noqa: E402
     populate_kaishi_concepts,
     zstandard,
 )
+from scripts.synonyms.llm_release import (  # noqa: E402
+    DisallowedReleaseRedirectError,
+    fetch_llm_concepts_from_lockfile,
+)
 from scripts.synonyms.sudachi import (  # noqa: E402
     clean_sudachi_headword,
     fetch_sudachi_github,
@@ -58,8 +64,10 @@ __all__ = [
     "CONCEPT_MIN_VALID_RATIO",
     "DEFAULT_BILINGUAL_CONCEPTS_PATH",
     "DEFAULT_CATALOG_PATH",
+    "DEFAULT_LLM_CONCEPTS_LOCK_PATH",
     "DEFAULT_LLM_CONCEPTS_PATH",
     "KAISHI_MIN_MATCHED",
+    "LLM_LOCK_INTEGRITY_EXIT_CODE",
     "_populate_concept_json_mapping",
     "_readonly_catalog_uri",
     "clean_alt_text",
@@ -67,6 +75,7 @@ __all__ = [
     "extract_collection_from_apkg",
     "fetch_jpdb_freq_github",
     "fetch_kaishi_github_slice",
+    "fetch_llm_concepts_from_lockfile",
     "fetch_sudachi_github",
     "filter_relevant_illustrations",
     "load_curated_terms",
@@ -86,6 +95,10 @@ __all__ = [
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("build_synonyms")
+
+# Distinct exit code for deterministic lockfile/integrity failures (missing file, bad schema, SHA mismatch, bad gzip, HTTP 400/404/410, blocked redirect)
+LLM_LOCK_INTEGRITY_EXIT_CODE = 3
+PERMANENT_LLM_HTTP_STATUS_CODES = frozenset({400, 404, 410})
 
 
 def main(argv: Sequence[str]) -> int:
@@ -111,6 +124,15 @@ def main(argv: Sequence[str]) -> int:
         nargs="?",
         const=DEFAULT_LLM_CONCEPTS_PATH,
         help=f"Path to LLM concepts JSON file to compile into catalog (default: {DEFAULT_LLM_CONCEPTS_PATH})",
+    )
+    parser.add_argument(
+        "--llm-lock",
+        nargs="?",
+        const=DEFAULT_LLM_CONCEPTS_LOCK_PATH,
+        help=(
+            "Path to LLM concepts lockfile JSON to fetch verified pre-release asset "
+            f"(default: {DEFAULT_LLM_CONCEPTS_LOCK_PATH})"
+        ),
     )
     parser.add_argument(
         "--jpdb",
@@ -176,18 +198,57 @@ def main(argv: Sequence[str]) -> int:
 
     args = parser.parse_args(argv)
 
+    if args.llm and args.llm_lock:
+        parser.error("--llm and --llm-lock are mutually exclusive")
+    if args.jpdb_github and not (args.llm or args.llm_lock):
+        parser.error("--jpdb-github requires --llm or --llm-lock")
+    if args.jpdb and not (args.llm or args.llm_lock):
+        parser.error("--jpdb requires --llm or --llm-lock")
+
+    llm_json_path = args.llm
+    if args.llm_lock:
+        try:
+            llm_json_path = fetch_llm_concepts_from_lockfile(
+                lock_path=args.llm_lock,
+                cache_dir=args.cache_dir,
+            )
+        except DisallowedReleaseRedirectError as exc:
+            logger.error("Blocked redirect while fetching LLM concepts (%s): %s", args.llm_lock, exc)
+            return LLM_LOCK_INTEGRITY_EXIT_CODE
+        except urllib.error.HTTPError as exc:
+            if exc.code in PERMANENT_LLM_HTTP_STATUS_CODES:
+                logger.error(
+                    "Permanent HTTP %d fetching LLM concepts from lockfile %s: %s",
+                    exc.code,
+                    args.llm_lock,
+                    exc,
+                )
+                return LLM_LOCK_INTEGRITY_EXIT_CODE
+            logger.error(
+                "Transient HTTP %d fetching LLM concepts from lockfile %s: %s",
+                exc.code,
+                args.llm_lock,
+                exc,
+            )
+            return 1
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError) as exc:
+            logger.error("Transient failure fetching LLM concepts from lockfile %s: %s", args.llm_lock, exc)
+            return 1
+        except (FileNotFoundError, ValueError, gzip.BadGzipFile) as exc:
+            logger.error("Deterministic LLM lockfile/integrity error (%s): %s", args.llm_lock, exc)
+            return LLM_LOCK_INTEGRITY_EXIT_CODE
+        except OSError as exc:
+            logger.error("Failed to fetch LLM concepts from lockfile %s: %s", args.llm_lock, exc)
+            return 1
+
     jpdb_path = args.jpdb
     if args.jpdb_github:
-        if not args.llm:
-            parser.error("--jpdb-github requires --llm")
         try:
             jpdb_path = fetch_jpdb_freq_github(cache_dir=args.cache_dir)
         except Exception as exc:
             logger.error("Failed to fetch JPDB frequency list from GitHub: %s", exc)
             return 1
     elif args.jpdb:
-        if not args.llm:
-            parser.error("--jpdb requires --llm")
         if not os.path.isfile(args.jpdb):
             logger.error("JPDB frequency list not found: %s", args.jpdb)
             return 1
@@ -217,10 +278,10 @@ def main(argv: Sequence[str]) -> int:
         if not ok:
             return 1
 
-    if args.llm:
+    if llm_json_path:
         ok = populate_llm_concepts(
             catalog_path=args.catalog,
-            llm_json_path=args.llm,
+            llm_json_path=llm_json_path,
             strict=args.strict,
             jpdb_path=jpdb_path,
         )
@@ -283,6 +344,7 @@ def main(argv: Sequence[str]) -> int:
         and not args.sudachi_github
         and not args.bilingual
         and not args.llm
+        and not args.llm_lock
         and not args.validate
         and not args.prune_stale
     ):

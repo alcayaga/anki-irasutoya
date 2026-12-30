@@ -193,5 +193,8 @@ addon/meta.json
 .catalog_cache/
 dist/
 
+# LLM curated concepts working copy (versioned via scripts/sources/llm_concepts.lock.json)
+scripts/sources/llm_concepts.json
+
 # Local scratch artifacts
 /scratch/

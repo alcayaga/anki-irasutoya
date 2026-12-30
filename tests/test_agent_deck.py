@@ -1,4 +1,6 @@
 """Hermetic coverage for deck-driven concept compilation."""
+import os
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -51,7 +53,12 @@ class DeckTermsTests(unittest.TestCase):
 
     def test_dispatch(self) -> None:
         """Dispatch selected terms without artificial frequency metadata."""
-        with patch("scripts.agent_synonyms.load_deck_terms", return_value=["鑑識課"]),                 patch("scripts.agent_synonyms.run_ollama_compile", return_value=True) as compile_mock:
-            self.assertEqual(main(["--deck", "Mining", "--missing-frequency"]), 0)
+        with (
+            tempfile.TemporaryDirectory() as tmpdir,
+            patch("scripts.agent_synonyms.load_deck_terms", return_value=["鑑識課"]),
+            patch("scripts.agent_synonyms.run_ollama_compile", return_value=True) as compile_mock,
+        ):
+            out_path = os.path.join(tmpdir, "deck_llm_concepts.json")
+            self.assertEqual(main(["--deck", "Mining", "--missing-frequency", "--out", out_path]), 0)
         self.assertEqual(compile_mock.call_args.kwargs["terms"], ["鑑識課"])
         self.assertFalse(compile_mock.call_args.kwargs["include_frequency"])
