@@ -24,6 +24,7 @@ logger = logging.getLogger("synonyms")
 DEFAULT_CATALOG_PATH = os.path.join(REPO_ROOT, "addon", "data", "catalog.sqlite")
 DEFAULT_BILINGUAL_CONCEPTS_PATH = os.path.join(REPO_ROOT, "scripts", "sources", "bilingual_concepts.json")
 DEFAULT_LLM_CONCEPTS_PATH = os.path.join(REPO_ROOT, "scripts", "sources", "llm_concepts.json")
+DEFAULT_LLM_CONCEPTS_LOCK_PATH = os.path.join(REPO_ROOT, "scripts", "sources", "llm_concepts.lock.json")
 
 UNVERIFIED_REASON_PREFIX: str = "unverified in catalog:"
 

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Local LLM visual concept compilation CLI for Irasutoya catalog."""
 import argparse
+import gzip
+import http.client
 import logging
 import os
 import sys
+import urllib.error
 import urllib.parse
 from typing import Sequence
 
@@ -14,7 +17,11 @@ if REPO_ROOT not in sys.path:
 
 from scripts.synonyms.common import (  # noqa: E402
     DEFAULT_CATALOG_PATH,
+    DEFAULT_LLM_CONCEPTS_LOCK_PATH,
     DEFAULT_LLM_CONCEPTS_PATH,
+)
+from scripts.synonyms.llm_release import (  # noqa: E402
+    hydrate_local_llm_concepts,
 )
 from scripts.synonyms.ollama_agent import (  # noqa: E402
     OLLAMA_SYSTEM_PROMPT,
@@ -40,6 +47,7 @@ from scripts.synonyms.yomitan_jpdb import (  # noqa: E402
 
 __all__ = [
     "DEFAULT_CATALOG_PATH",
+    "DEFAULT_LLM_CONCEPTS_LOCK_PATH",
     "DEFAULT_LLM_CONCEPTS_PATH",
     "JPDB_FREQ_RAW_URL",
     "OLLAMA_SYSTEM_PROMPT",
@@ -53,6 +61,7 @@ __all__ = [
     "_save_yomitan_cache",
     "check_ollama_availability",
     "fetch_jpdb_freq_github",
+    "hydrate_local_llm_concepts",
     "load_jpdb_candidates",
     "main",
     "query_yomitan_term_metadata",
@@ -102,6 +111,16 @@ def main(argv: Sequence[str]) -> int:
         dest="out",
         default=DEFAULT_LLM_CONCEPTS_PATH,
         help=f"Output path for compiled concepts JSON (default: {DEFAULT_LLM_CONCEPTS_PATH})",
+    )
+    parser.add_argument(
+        "--lock",
+        default=DEFAULT_LLM_CONCEPTS_LOCK_PATH,
+        help=f"Path to LLM concepts lockfile for hydration (default: {DEFAULT_LLM_CONCEPTS_LOCK_PATH})",
+    )
+    parser.add_argument(
+        "--pull-llm",
+        action="store_true",
+        help="Force-refresh local --out JSON from the pinned lockfile pre-release before compiling",
     )
     parser.add_argument(
         "--jpdb",
@@ -196,6 +215,32 @@ def main(argv: Sequence[str]) -> int:
         if not terms:
             logger.info("No eligible terms found in deck %s", args.deck)
             return 0
+
+    should_hydrate = args.pull_llm or (
+        not os.path.isfile(args.out)
+        and os.path.abspath(args.out) == os.path.abspath(DEFAULT_LLM_CONCEPTS_PATH)
+        and os.path.isfile(args.lock)
+    )
+    if should_hydrate:
+        try:
+            hydrated = hydrate_local_llm_concepts(
+                out_path=args.out,
+                lock_path=args.lock,
+                cache_dir=args.cache_dir,
+                force=args.pull_llm,
+            )
+        except (
+            OSError,
+            ValueError,
+            gzip.BadGzipFile,
+            urllib.error.URLError,
+            http.client.HTTPException,
+        ) as exc:
+            logger.error("Failed to hydrate local LLM concepts from lockfile %s: %s", args.lock, exc)
+            return 1
+        if args.pull_llm and hydrated is None:
+            logger.error("Cannot pull LLM concepts: lockfile not found at %s", args.lock)
+            return 1
 
     if args.pull_models:
         from scripts.pull_models import pull_declared_models
