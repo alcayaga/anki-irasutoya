@@ -2136,9 +2136,10 @@ class TestOllamaAgentCompiler(unittest.TestCase):
             self.assertEqual(kwargs.get("terms"), "犬,猫")
 
         # Verify failure return code propagation
-        with patch("scripts.agent_synonyms.run_ollama_compile", return_value=False):
-            code_fail = main(["--catalog", self.db_path])
+        with patch("scripts.agent_synonyms.run_ollama_compile", return_value=False) as mock_fail_compile:
+            code_fail = main(["--catalog", self.db_path, "--out", llm_out])
             self.assertEqual(code_fail, 1)
+            mock_fail_compile.assert_called_once()
 
         # Verify --help formatting
         buf = io.StringIO()
@@ -2993,12 +2994,14 @@ class TestPullModelsAndEmbedPresearch(unittest.TestCase):
 
     def test_main_cli_agent_synonyms_new_flags(self) -> None:
         """Verify agent_synonyms main CLI passes --embed-model, --no-embed, --recheck-rejected, --pull-models."""
+        llm_out = os.path.join(self.temp_dir.name, "new_flags_llm.json")
         with (
             patch("scripts.agent_synonyms.run_ollama_compile", return_value=True) as mock_compile,
             patch("scripts.pull_models.pull_declared_models", return_value=True) as mock_pull,
         ):
             code = main([
                 "--catalog", self.db_path,
+                "--out", llm_out,
                 "--embed-model", "custom-embed:latest",
                 "--no-embed",
                 "--recheck-rejected",
