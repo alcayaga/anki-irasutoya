@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "repo": "alcayaga/anki-irasutoya",
-  "tag": "llm-concepts-20261230",
+  "tag": "llm-concepts-20261231",
   "asset": "llm_concepts.json.gz",
-  "url": "https://github.com/alcayaga/anki-irasutoya/releases/download/llm-concepts-20261230/llm_concepts.json.gz",
-  "sha256": "78c74e32fd9968344022e6bd4b41022913f91e08e40b0570b8963fcc03800f60",
-  "uncompressed_sha256": "d82098af5d31af3f8ee160aec22f0268c1a3746266403088197451a3c07d7ec9",
-  "bytes": 179791,
-  "uncompressed_bytes": 838818,
+  "url": "https://github.com/alcayaga/anki-irasutoya/releases/download/llm-concepts-20261231/llm_concepts.json.gz",
+  "sha256": "1bede5eb34cb38e1e131f1072dd1d8b56bc3df7a5167dbbd9d9162c8d307f38b",
+  "uncompressed_sha256": "d85c7216473a25a8b34d17e5b151542a17b09c25a3afddeaf5740d396470f0ab",
+  "bytes": 213586,
+  "uncompressed_bytes": 991816,
   "model": "gemma4:26b",
-  "generated_at": "2026-11-06",
+  "generated_at": "2026-12-31",
   "counts": {
-    "concepts": 2571,
-    "tier2_concepts": 3959,
-    "rejected": 1369,
-    "unverified": 312
+    "concepts": 2921,
+    "tier2_concepts": 4858,
+    "rejected": 1669,
+    "unverified": 273
   }
 }

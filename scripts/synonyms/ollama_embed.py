@@ -892,7 +892,7 @@ def format_candidate_context_block(hits: Sequence[Dict[str, Any]]) -> str:
         desc = h.get("description", "")
         desc_part = f" — {desc}" if desc else ""
         if target:
-            lines.append(f"{i}. Target: 「{target}」 (Post: {title}{desc_part})")
+            lines.append(f"{i}. Target: {target} (Post: {title}{desc_part})")
         else:
             lines.append(f"{i}. Post: {title}{desc_part}")
 

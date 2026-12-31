@@ -2775,8 +2775,21 @@ class TestPullModelsAndEmbedPresearch(unittest.TestCase):
             self.assertEqual(candidates[0]["suggested_target"], "可愛い猫")
 
             formatted = format_candidate_context_block(candidates)
-            self.assertIn("Target: 「可愛い猫」", formatted)
+            self.assertIn("Target: 可愛い猫 (Post:", formatted)
+            self.assertNotIn("Target: 「可愛い猫」", formatted)
             self.assertIn("可愛い猫のイラスト", formatted)
+
+            quoted_formatted = format_candidate_context_block([
+                {
+                    "post_id": 2,
+                    "title": "「これ・それ・あれ」のイラスト",
+                    "description": "",
+                    "suggested_target": "「これ・それ・あれ」のイラスト",
+                    "source": "lexical",
+                }
+            ])
+            self.assertIn("Target: 「これ・それ・あれ」のイラスト (Post:", quoted_formatted)
+            self.assertNotIn("Target: 「「これ・それ・あれ」のイラスト」", quoted_formatted)
 
     def test_parse_llm_json_response_reason_first_and_tiers(self) -> None:
         """Verify _parse_llm_json_response parses reason-first JSON and extracts confidence tier."""
