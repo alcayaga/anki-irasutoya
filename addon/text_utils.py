@@ -307,11 +307,11 @@ def _split_middle_dot_outside_quotes(text: str) -> List[str]:
             prev_kata = "\u30A0" <= prev_ch <= "\u30FF"
             next_kata = "\u30A0" <= next_ch <= "\u30FF"
             if not (prev_kata and next_kata):
-                part = text[start:idx].strip()
+                part = text[start:idx].strip(" ・")
                 if part:
                     parts.append(part)
                 start = idx + 1
-    tail = text[start:].strip()
+    tail = text[start:].strip(" ・")
     if tail:
         parts.append(tail)
     return parts

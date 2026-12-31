@@ -161,6 +161,11 @@ class TestTextUtils(unittest.TestCase):
             clean_search_query("「これ・それ・あれ」・補足"),
             "「これ・それ・あれ」",
         )
+        # Consecutive middle dots after Katakana must not leave trailing separator (idempotent)
+        self.assertEqual(
+            clean_search_query("「犬・猫」カード・・補足"),
+            "「犬・猫」カード",
+        )
         # Unbalanced corner brackets fall back to standard splitting
         self.assertEqual(clean_search_query("「犬・猫"), "「犬")
         self.assertEqual(clean_search_query("犬・猫"), "犬")
