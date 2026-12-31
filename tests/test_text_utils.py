@@ -138,12 +138,32 @@ class TestTextUtils(unittest.TestCase):
         self.assertIsNone(convert_to_kanji_numerals("9999"))
 
     def test_preserve_middle_dot_compound_loanwords(self):
-        """Test preserving middle dots in compound loanwords while splitting definitions."""
+        """Test preserving middle dots in compound loanwords and balanced quotes while splitting definitions."""
         self.assertEqual(clean_search_query("メッセージ・カード"), "メッセージ・カード")
         self.assertEqual(clean_search_query("オート・ロック"), "オート・ロック")
         self.assertEqual(clean_search_query("猫・ねこ"), "猫")
         self.assertEqual(clean_search_query("猫・ネコ・キャット"), "猫")
         self.assertEqual(clean_search_query("メッセージ・カード・手紙"), "メッセージ・カード")
+
+        # Balanced corner brackets preserve internal middle dots (Issue #99)
+        quoted_titles = [
+            "時計のイラスト 「30分毎の時間・長針・短針」",
+            "ポイント倍増シールのイラスト「2倍・3倍・5倍・10倍」",
+            "「これ・それ・あれ」のイラスト",
+            "「ここ・そこ・あそこ」のイラスト",
+            "歌のイラスト「男の子・合唱」",
+        ]
+        for title in quoted_titles:
+            self.assertEqual(clean_search_query(title), title)
+
+        # Unquoted middle dot still splits even when a quoted title appears earlier
+        self.assertEqual(
+            clean_search_query("「これ・それ・あれ」・補足"),
+            "「これ・それ・あれ」",
+        )
+        # Unbalanced corner brackets fall back to standard splitting
+        self.assertEqual(clean_search_query("「犬・猫"), "「犬")
+        self.assertEqual(clean_search_query("犬・猫"), "犬")
 
     def test_deinflect_japanese(self):
         """Test heuristic deinflection of verb and compound forms."""

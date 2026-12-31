@@ -268,6 +268,55 @@ def deinflect_japanese(text: str) -> List[str]:
     return forms
 
 
+def _split_middle_dot_outside_quotes(text: str) -> List[str]:
+    """Split on non-Katakana-pair middle dots only when outside balanced corner brackets.
+
+    Falls back to standard splitting if '「' and '」' are unbalanced so malformed input
+    cannot suppress multi-definition splitting.
+
+    Args:
+        text: Normalized query text containing at least one middle dot ('・').
+
+    Returns:
+        List of non-empty stripped segments split on valid separator middle dots.
+    """
+    if text.count("「") != text.count("」"):
+        return [
+            p.strip()
+            for p in re.split(r"(?<![\u30A0-\u30FF])・|・(?![\u30A0-\u30FF])", text)
+            if p.strip()
+        ]
+
+    parts: List[str] = []
+    start = 0
+    depth = 0
+    for idx, ch in enumerate(text):
+        if ch == "「":
+            depth += 1
+        elif ch == "」":
+            if depth == 0:
+                return [
+                    p.strip()
+                    for p in re.split(r"(?<![\u30A0-\u30FF])・|・(?![\u30A0-\u30FF])", text)
+                    if p.strip()
+                ]
+            depth -= 1
+        elif ch == "・" and depth == 0:
+            prev_ch = text[idx - 1] if idx > 0 else ""
+            next_ch = text[idx + 1] if idx + 1 < len(text) else ""
+            prev_kata = "\u30A0" <= prev_ch <= "\u30FF"
+            next_kata = "\u30A0" <= next_ch <= "\u30FF"
+            if not (prev_kata and next_kata):
+                part = text[start:idx].strip()
+                if part:
+                    parts.append(part)
+                start = idx + 1
+    tail = text[start:].strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
 def clean_search_query(raw_text: Optional[str]) -> str:
     """Extract a clean keyword from a raw Anki field value.
     
@@ -316,8 +365,8 @@ def clean_search_query(raw_text: Optional[str]) -> str:
                 break
 
     if "・" in text:
-        # Split on middle dots whose adjacent characters are not both Katakana (preserving loanword compounds like メッセージ・カード)
-        parts = [p.strip() for p in re.split(r"(?<![\u30A0-\u30FF])・|・(?![\u30A0-\u30FF])", text) if p.strip()]
+        # Split on middle dots outside balanced 「...」 whose adjacent chars are not both Katakana
+        parts = _split_middle_dot_outside_quotes(text)
         if parts:
             text = parts[0]
 
